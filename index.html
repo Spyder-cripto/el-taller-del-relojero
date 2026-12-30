@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El taller del relojero</title>
+<meta name="description" content="Puzle de engranajes: coloca las ruedas para que cada aguja gire hacia su lado y a su velocidad, sin que el reloj se atasque.">
+<meta name="theme-color" content="#ff8f1f">
+<meta property="og:title" content="El taller del relojero">
+<meta property="og:description" content="Coloca los engranajes y pon en marcha el reloj. ¿Sabrás hacerlo con las piezas justas?">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://spyder-cripto.github.io/el-taller-del-relojero/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%232b1b4d%22%20d%3D%22M6%200h4v2h2v1h1v1h1v2h2v4h-2v2h-1v1h-1v1h-2v2H6v-2H4v-1H3v-1H2v-2H0V6h2V4h1V3h1V2h2z%22%2F%3E%3Cpath%20fill%3D%22%23ff8f1f%22%20d%3D%22M7%201h2v2h2v1h1v1h1v2h2v2h-2v2h-1v1h-1v1H9v2H7v-2H5v-1H4v-1H3V9H1V7h2V5h1V4h1V3h2z%22%2F%3E%3Cpath%20fill%3D%22%23ffd3a1%22%20d%3D%22M5%204h5v1H5v5H4V5h1z%22%2F%3E%3Cpath%20fill%3D%22%232b1b4d%22%20d%3D%22M6%206h4v4H6z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M7%207h2v2H7z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Press+Start+2P&display=swap">
+<style>
+:root{--t:#2b1b4d;--rosa:#ff4d8d;--amar:#ffd21a;--verde:#35c759;--azul:#3f74ff;--cian:#18bfd0;--nar:#ff8f1f;--mor:#a855f7;--papel:#fff6dc}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Nunito','Trebuchet MS',sans-serif;font-weight:600;color:var(--t);font-variant-ligatures:none;min-height:100vh;padding:14px 12px 40px;
+  background:linear-gradient(transparent 0 calc(100% - 3px),rgba(255,255,255,.34) 0) 0 0/100% 48px,linear-gradient(160deg,#ff8fb8 0,#ffb56b 26%,#ffe66b 48%,#7fe6b4 72%,#7fc8ff 100%) fixed}
+button{font:inherit;font-weight:900;font-variant-ligatures:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+[hidden]{display:none!important}
+header,main{width:min(100%,760px);margin:0 auto}
+.fino{font-size:13px;color:#5b4b80}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+h1{font:400 clamp(12px,3.7vw,26px)/1.3 'Press Start 2P',monospace;display:flex;flex-wrap:wrap;gap:.1em .75em}
+h1 span{display:inline-flex}
+h1 b{font-weight:400;-webkit-text-stroke:.34em var(--t);paint-order:stroke fill}
+.utiles{display:flex;gap:10px;flex:none}
+.px{position:relative;background:var(--f,#fff);margin:3px;box-shadow:0 -3px var(--t),0 3px var(--t),-3px 0 var(--t),3px 0 var(--t);padding:10px 12px}
+.px:not(:disabled):active{transform:translateY(2px)}
+.px.chico{width:38px;height:38px;padding:0;display:grid;place-items:center}
+.ico{width:22px;height:22px;image-rendering:pixelated;display:block}
+.tarjeta{background:#fff;margin:14px 4px 0;padding:12px;box-shadow:0 -4px var(--t),0 4px var(--t),-4px 0 var(--t),4px 0 var(--t)}
+.chicos{display:flex;gap:4px;margin-top:4px}
+.chicos button{flex:1 1 0;min-width:0;min-height:52px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;line-height:1.1;font-weight:800;background:#f4f0ff}
+.chicos button.on{background:var(--amar)}
+.gana{text-align:center;padding:4px 0 2px}
+.gana h3{font:400 clamp(15px,4.6vw,22px)/1.4 'Press Start 2P',monospace;color:#c2185b}
+.gana p{font-size:17px;font-weight:800;margin:6px 0;line-height:1.35}
+.gana .estrellas{font-size:38px;line-height:1;letter-spacing:4px;color:#ffb300;-webkit-text-stroke:2px var(--t);paint-order:stroke fill}
+.gana .estrellas i{font-style:normal;color:#e6def2}
+.gana .bot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.gana .bot button:first-child{--f:#ffd21a}
+.est{color:#c97a00}
+#niveles h3{font-size:15px;font-weight:900;margin-bottom:6px}
+.grupos{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.grupo{background:var(--c);padding:10px}
+.grupo div{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.grupo button{position:relative;height:40px;background:#fff;font-size:16px;font-weight:900;padding:0}
+.grupo button.act{outline:3px solid var(--t);outline-offset:-3px}
+.grupo button.ok{background:var(--k)}
+.grupo button::after{content:attr(data-e);position:absolute;left:0;right:0;bottom:1px;font-size:9px;letter-spacing:1px;line-height:1}
+.grupo button.ok{padding-bottom:9px}
+.extra{display:flex;gap:10px;margin-top:14px}
+.extra button{flex:1;min-height:50px;line-height:1.15}
+#bDia{--f:#ffb3d1}#bAzar{--f:#c9b8ff}
+#bAyuda{--f:#ffd21a;width:auto;padding:0 12px 0 9px;display:flex;align-items:center;gap:7px;font-size:15px;white-space:nowrap}
+.como summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+.como summary::-webkit-details-marker{display:none}
+.como summary::before{content:"";border:9px solid transparent;border-left:12px solid var(--rosa);border-right:0;transition:transform .15s}
+.como[open] summary::before{transform:rotate(90deg)}
+.como h2{font-size:20px;font-weight:900;line-height:1.2}
+.como h3{font-size:16px;font-weight:900;margin:18px 0 8px}
+.como p,.como li{line-height:1.42;max-width:78ch}
+.como>p{margin-top:10px}
+.como ol,.como ul{padding-left:22px;display:grid;gap:8px}
+.como [data-ico] .ico{display:inline-block;width:19px;height:19px;vertical-align:-4px;margin-right:5px}
+.demo{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;background:#f4f0ff;padding:12px}
+.lado{flex:1 1 280px}
+#cuento{min-height:4.3em;margin:12px auto 8px;text-align:center;text-wrap:balance}
+.pasos{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#bJugar{--f:#ffd21a;display:block;margin:18px auto 6px;padding:11px 26px;font-size:17px}
+.msg button{text-decoration:underline;text-underline-offset:3px;color:#c2185b;padding:4px 2px}
+.papel{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
+
+
+.marco{margin:12px auto 0;width:max-content;max-width:100%;box-shadow:0 -4px var(--t),0 4px var(--t),-4px 0 var(--t),4px 0 var(--t);background:#a9e3ff}
+#reloj{display:block;image-rendering:pixelated;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#reloj:focus{outline:none}#reloj:focus-visible{outline:4px solid var(--azul)}
+.rotulo{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-bottom:6px}
+.rotulo h2{font-size:18px;font-weight:900;line-height:1.2}
+.rotulo p{margin-left:auto;font-weight:900;font-size:15px;font-variant-numeric:tabular-nums}
+.encargo{margin-top:4px}
+.metas{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:6px}
+.meta{position:relative;display:flex;align-items:center;gap:6px;padding:5px 6px;background:var(--c);border:3px solid var(--t);min-width:0}
+.meta canvas{width:34px;height:34px;image-rendering:pixelated;flex:none}
+.meta div{min-width:0;line-height:1.12}
+.meta b{display:flex;align-items:center;gap:4px;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.meta b img,.meta small img{width:18px;height:18px;image-rendering:pixelated}
+.meta small{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:800;white-space:nowrap}
+.meta small img{width:11px;height:11px}
+.meta.bien{background:#9bf0a6}.meta.bien::after{content:"✓";position:absolute;right:5px;top:2px;font-weight:900;font-size:16px;color:#0c6b2a}
+.meta.mal{background:#ffe0e0}
+.meta.cuerda{background:#eef2fb;justify-content:center;text-align:center}.meta.cuerda b{justify-content:center}
+.metas.muchas .meta{flex-direction:column;gap:2px;text-align:center;padding:4px 2px}.metas.muchas .meta b,.metas.muchas .meta small{justify-content:center}
+.bandeja{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;user-select:none;-webkit-user-select:none}
+.bandeja button{position:relative;width:74px;height:88px;padding:2px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#f7f3ff;border:3px solid #d9cff0;touch-action:none}
+.bandeja button canvas{image-rendering:pixelated;margin:auto;display:block;max-width:60px;max-height:60px}
+.bandeja button.act{border-color:var(--t);background:#ffe96b}
+.bandeja button.nada{opacity:.32}
+.bandeja button.luz{border-color:#1fae4b;background:#c9f8d3}
+.bandeja .d{display:flex;gap:2px;font-size:12px;font-weight:900;line-height:1;margin-bottom:3px}
+.bandeja .d i,.leyenda i{font-style:normal;padding:1px 4px;border:2px solid var(--t)}
+.bandeja em{position:absolute;right:-5px;top:-7px;min-width:22px;padding:2px 4px;background:var(--t);color:#fff;font-style:normal;font-weight:900;font-size:13px;line-height:1.1;text-align:center}
+.leyenda{display:inline-flex;gap:3px;font-size:13px;font-weight:900;line-height:1.1;vertical-align:1px}
+.v{background:#5cf08a;padding:0 5px;border:2px solid var(--t);font-weight:900}
+.msg{min-height:2.75em;margin:8px 0 6px;font-size:16px;line-height:1.35;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.chicos button:nth-child(2){background:#ffeef4}.chicos button:nth-child(3){background:#e3f5ff}.chicos button:nth-child(4){background:#fff6cf}
+.chicos button.on{background:var(--amar)}
+.vuela{position:fixed;z-index:50;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(4px 6px 0 rgba(43,27,77,.3))}
+.foto{flex:1 1 280px;max-width:470px}
+.foto canvas{display:block;width:100%;image-rendering:pixelated}
+#bPaso{--f:#9bf0a6}
+.grupo.fin{--c:#e6f8d8}
+.bots{list-style:none;padding-left:0!important}
+@media (max-width:560px){.utiles{gap:6px}header{gap:6px;margin-bottom:8px}h1{gap:.1em .6em;min-width:0}#bAyuda{white-space:normal;width:68px;padding:0 4px;font-size:13.5px;line-height:1.05;justify-content:center}#bAyuda .ico{display:none}.demo{padding:10px 8px}body{padding:10px 8px 30px}.tarjeta{padding:8px;margin-top:12px}.encargo{margin-top:4px}.rotulo h2{font-size:16px}.rotulo p{font-size:14px}.msg{font-size:14.5px;line-height:1.25;min-height:3.8em;margin:5px 0 3px}.grupos{grid-template-columns:1fr}.bandeja{gap:7px 5px}.bandeja button{width:62px;height:76px}.bandeja button canvas{max-width:48px;max-height:48px}}
+@media (min-width:900px){header,main{width:min(100%,1080px)}.arriba{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:20px}.marco{grid-row:1/3;grid-column:1;margin:4px}.encargo{grid-column:2}#juego{grid-column:2;align-self:start}}
+@media (max-width:899px) and (orientation:landscape){.arriba{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:12px}.marco{grid-row:1/3;grid-column:1;margin:4px}.encargo{grid-column:2}#juego{grid-column:2;align-self:start}}
+@media (max-width:350px){.meta{flex-direction:column;gap:2px;text-align:center;padding:4px 2px}.meta b,.meta small{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo" aria-label="El taller del relojero"></h1>
+  <div class="utiles">
+    <button id="bSon" class="px chico"></button>
+    <button id="bAyuda" class="px chico"></button>
+  </div>
+</header>
+<main>
+  <div class="arriba">
+    <section class="tarjeta encargo" aria-label="El encargo">
+      <div class="rotulo"><h2 id="nombre"></h2><p id="cuenta"></p></div>
+      <div id="metas" class="metas"></div>
+    </section>
+    <div class="marco"><canvas id="reloj" tabindex="0" role="application" aria-label="El reloj por dentro. Con las flechas eliges un agujero y con Intro pones o coges una pieza"></canvas></div>
+    <section class="tarjeta" id="juego" aria-label="La bandeja de piezas">
+      <div id="mandos">
+        <div id="bandeja" class="bandeja" role="group" aria-label="Piezas que quedan"></div>
+        <p id="msg" class="msg" aria-live="polite"></p>
+        <div class="chicos"><button id="bDes"></button><button id="bVac"></button><button id="bNum"></button><button id="bPista"></button></div>
+      </div>
+      <div id="gana" class="gana" hidden></div>
+    </section>
+  </div>
+  <details class="tarjeta como" id="como">
+    <summary><h2>Cómo se juega</h2></summary>
+    <p>La cuerda, que es la rueda con la llave, ya está girando. Coloca ruedas dentadas para llevar ese giro hasta las agujas. Cada aguja tiene que girar <b>hacia su lado</b> y dar <b>sus vueltas por minuto</b>.</p>
+    <h3>Un ejemplo, pieza a pieza</h3>
+    <div class="demo">
+      <div class="foto"><canvas id="ejemplo" role="img" aria-label="Reloj de ejemplo"></canvas></div>
+      <div class="lado">
+        <div id="metasEj" class="metas"></div>
+        <p id="cuento" aria-live="polite"></p>
+        <div class="pasos"><button id="bPaso" class="px">Poner una pieza</button><button id="bOtraVez" class="px">Desde el principio</button></div>
+      </div>
+    </div>
+    <h3>Paso a paso</h3>
+    <ol>
+      <li><b>Toca una pieza de la bandeja.</b> Se encienden los agujeros donde cabe. En los <span class="v">verdes</span> engrana con alguna rueda; en los blancos cabe suelta.</li>
+      <li><b>Toca un agujero</b> y la pieza se queda ahí. También puedes arrastrarla con el dedo.</li>
+      <li><b>Para moverla,</b> tócala y elige otro agujero. <b>Para quitarla,</b> tócala dos veces o arrástrala fuera.</li>
+      <li><b>Mira las tarjetas de arriba:</b> dicen lo que pide cada aguja y lo que hace ahora.</li>
+    </ol>
+    <h3>Cómo giran las ruedas</h3>
+    <ul>
+      <li>Dos ruedas que engranan giran <b>al revés</b> la una de la otra.</li>
+      <li>La grande va <b>más despacio</b>. Una de 16 dientes da la mitad de vueltas que una de 8, y una de 24, la tercera parte.</li>
+      <li>Hay <b>dos pisos</b>. Las ruedas <span class="leyenda"><i style="background:#ffd21a">8</i><i style="background:#ff8f1f">16</i><i style="background:#ff8a92">24</i></span> van abajo y las ruedas <span class="leyenda"><i style="background:#6fe3f3">8</i><i style="background:#94b1ff">16</i><i style="background:#d3a6ff">24</i></span> van arriba. Solo engranan las del mismo piso; las de pisos distintos pueden cruzarse sin tocarse.</li>
+      <li>Una <b>pieza doble</b> lleva una rueda de cada piso en el mismo eje: las dos giran a la vez. Sirve para cambiar de piso y para frenar o acelerar mucho.</li>
+      <li>Si a una rueda le llegan dos giros distintos, el reloj <b>se atasca</b>.</li>
+      <li>Ninguna rueda puede tapar un tornillo, ni el eje de una aguja, ni el de la cuerda.</li>
+    </ul>
+    <h3>Estrellas</h3>
+    <p>Hay piezas de sobra en la bandeja. Con las piezas justas ganas tres estrellas; con una más, dos; con más todavía, una. Si pides pistas, dos como mucho.</p>
+    <h3>Los botones</h3>
+    <ul class="bots">
+      <li><span data-ico="des"></span><b>Deshacer</b> quita lo último que has hecho.</li>
+      <li><span data-ico="vac"></span><b>Vaciar</b> devuelve todas las piezas a la bandeja.</li>
+      <li><span data-ico="num"></span><b>Vueltas</b> escribe en cada rueda cuántas vueltas da y hacia dónde.</li>
+      <li><span data-ico="pista"></span><b>Pista</b> va de menos a más: primero te orienta, luego dice qué pieza y al final dónde.</li>
+    </ul>
+    <button id="bJugar" class="px">¡A jugar!</button>
+  </details>
+  <section class="tarjeta" id="niveles" aria-label="Relojes"></section>
+</main>
+<script>
+/* Reglas del taller: qué cabe, qué engrana, cómo gira todo y si se atasca.
+   Una pieza es un número t: t >> 2 es el radio de su rueda cálida (piso de abajo) y t & 3 el de la fría (piso de arriba); 0 = no tiene.
+   Colocada: { x, y, t }. Los agujeros van de 1 a W-1 y de 1 a H-1; una rueda de radio r necesita r de margen. Dientes = 8 · r. */
+const Motor = (() => {
+  const calida = (t) => t >> 2, fria = (t) => t & 3, radio = (t) => Math.max(t >> 2, t & 3), VUELTA = 12;
+  /* un tornillo, o el eje de una aguja o de la cuerda, no puede quedar tapado: distancia mínima al cuadrado según el radio */
+  const LIBRE = [0, 2, 8, 13];
+  const d2 = (a, b) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+  /* dos ruedas del mismo piso: 1 = engranan, 0 = no se tocan, -1 = chocan o rozan */
+  const toca = (r, s, q) => { if (!r || !s) return 0; const S = r + s; return q === S * S ? 1 : q < (S + .3) ** 2 ? -1 : 0; };
+  /* por qué no cabe la pieza p ('' = sí cabe). otras: las ya puestas, sin contar la cuerda */
+  function pega(N, otras, p) {
+    const r = radio(p.t); if (p.x < r || p.y < r || p.x > N.W - r || p.y > N.H - r || p.x < 1 || p.y < 1 || p.x >= N.W || p.y >= N.H) return 'borde';
+    for (const [x, y] of N.torn) if (d2(p, { x, y }) < LIBRE[r]) return 'tornillo';
+    if (d2(p, N.motor) < LIBRE[r]) return 'eje';
+    for (const m of N.manos) { const q = d2(p, m); if (q && q < LIBRE[r]) return 'eje'; }
+    for (const o of [N.motor, ...otras]) { const q = d2(p, o); if (!q || toca(calida(p.t), calida(o.t), q) < 0 || toca(fria(p.t), fria(o.t), q) < 0) return 'choca'; }
+    return '';
+  }
+  const enlaces = (a, b) => { const q = d2(a, b), l = []; if (toca(calida(a.t), calida(b.t), q) === 1) l.push([calida(a.t), calida(b.t), 0]); if (toca(fria(a.t), fria(b.t), q) === 1) l.push([fria(a.t), fria(b.t), 1]); return l; };
+  const igual = (a, b) => Math.abs(a - b) < 1e-7 * Math.max(1, Math.abs(a));
+  /* vueltas por minuto de cada pieza (+ = como un reloj). La 0 es la cuerda; null = no le llega el movimiento */
+  function gira(N, piezas) {
+    const l = [N.motor, ...piezas], v = l.map(() => null), padre = l.map(() => -1), piso = l.map(() => 0), cola = [0]; v[0] = VUELTA; let atasco = null;
+    while (cola.length) { const i = cola.shift(); for (let j = 0; j < l.length; j++) { if (j === i) continue; for (const [r, s, k] of enlaces(l[i], l[j])) { const w = -v[i] * r / s; if (v[j] === null) { v[j] = w; padre[j] = i; piso[j] = k; cola.push(j); } else if (!igual(v[j], w) && !atasco) atasco = [i, j]; } } }
+    return { v, padre, piso, atasco };
+  }
+  /* cómo va cada aguja: 'bien', 'mal' (gira, pero no como debe) o 'quieta' */
+  function agujas(N, piezas, g = gira(N, piezas)) {
+    return N.manos.map((m) => { const i = piezas.findIndex((p) => p.x === m.x && p.y === m.y), v = i < 0 || g.atasco ? null : g.v[i + 1]; return { v, est: v === null ? 'quieta' : igual(v, m.v) ? 'bien' : 'mal' }; });
+  }
+  const resuelto = (N, piezas) => { const g = gira(N, piezas); return !g.atasco && agujas(N, piezas, g).every((a) => a.est === 'bien'); };
+  /* agujeros donde cabe una pieza, y si ahí engranaría con algo */
+  function sitios(N, otras, t) { const l = []; for (let y = 1; y < N.H; y++) for (let x = 1; x < N.W; x++) { const p = { x, y, t }; if (!pega(N, otras, p)) l.push({ x, y, une: [N.motor, ...otras].some((o) => enlaces(p, o).length > 0) }); } return l; }
+
+  /* nivel escrito en corto: W H | cuerda | agujas | tornillos | bandeja | soluciones. Cada cosa, en base 36 */
+  const c = (n) => n.toString(36), n = (s) => parseInt(s, 36);
+  function lee(s) {
+    const [cab, mo, ma, to, ba, so] = s.split('|'), t3 = (q) => q.match(/.../g) || [], pz = (q) => t3(q).map((k) => ({ x: n(k[0]), y: n(k[1]), t: n(k[2]) }));
+    const sol = so.split(','), N = { W: n(cab[0]), H: n(cab[1]), motor: pz(mo)[0], torn: (to.match(/../g) || []).map((k) => [n(k[0]), n(k[1])]), sol: sol.map(pz), min: sol[0].length / 3 };
+    N.manos = (ma.match(/...../g) || []).map((k) => ({ x: n(k[0]), y: n(k[1]), v: (k[2] === '-' ? -1 : 1) * n(k.slice(3)) })); N.bandeja = {}; (ba.match(/../g) || []).forEach((k) => { N.bandeja[n(k[0])] = n(k[1]); }); return N;
+  }
+  const pz = (l) => l.map((p) => c(p.x) + c(p.y) + c(p.t)).sort().join('');
+  const escribe = (N) => [c(N.W) + c(N.H), pz([N.motor]), N.manos.map((m) => c(m.x) + c(m.y) + (m.v < 0 ? '-' : '+') + c(Math.abs(m.v)).padStart(2, '0')).join(''), N.torn.map(([x, y]) => c(x) + c(y)).join(''), Object.entries(N.bandeja).map(([t, k]) => c(+t) + c(k)).join(''), N.sol.map(pz).join(',')].join('|');
+
+  /* pista: la solución que más se parece a lo que hay, qué sobra, y qué pieza toca ahora (la primera a la que ya le llega el movimiento) */
+  function pista(N, piezas) {
+    const k = (p) => p.x + ',' + p.y + ',' + p.t, hay = new Set(piezas.map(k)); let mejor = null, nota = -1;
+    for (const s of N.sol) { const q = s.filter((p) => hay.has(k(p))).length; if (q > nota) { nota = q; mejor = s; } }
+    const van = new Set(mejor.map(k)), sobran = piezas.filter((p) => !van.has(k(p))), puestas = mejor.filter((p) => hay.has(k(p))), orden = [], cola = [N.motor], vistas = new Set();
+    while (cola.length) { const a = cola.shift(); for (const p of mejor) if (!vistas.has(p) && enlaces(a, p).length) { vistas.add(p); orden.push(p); cola.push(p); } }
+    const falta = orden.filter((p) => !hay.has(k(p))); let toca = null; for (const p of falta) if ([N.motor, ...puestas].some((o) => enlaces(o, p).length)) { toca = p; break; }
+    return { sobran, falta: falta.length, toca, bien: puestas.length };
+  }
+  /* reloj del día: jueves, sábado y domingo salen de la lista fuerte. Las dos listas se recorren enteras antes de repetir */
+  const FUERTE = { 4: 0, 6: 1, 0: 2 }, SUAVE = { 1: 0, 2: 1, 3: 2, 5: 3 };
+  function delDia(f, suaves, fuertes) { const d = Math.floor(Date.UTC(f.getFullYear(), f.getMonth(), f.getDate()) / 864e5), s = Math.floor((d + 3) / 7), w = f.getDay(); return w in FUERTE ? { r: fuertes[(s * 3 + FUERTE[w]) % fuertes.length], fuerte: true } : { r: suaves[(s * 4 + SUAVE[w]) % suaves.length], fuerte: false }; }
+  return { delDia, calida, fria, radio, VUELTA, LIBRE, toca, pega, enlaces, igual, gira, agujas, resuelto, sitios, lee, escribe, pista };
+})();
+if (typeof module !== 'undefined') module.exports = Motor;
+</script>
+<script>
+/* Escrito por elegir.js: no tocar a mano. */
+const NIVELES = ["88|134|56-0626+0c|21|4582|264334534568","88|238|53-0o37+0o||47|374534554574","88|614|25+0c22-06|16|4682|228254454634654","88|114|51+0c25-06||4583|258314514534554","99|764|62-0638-0c||4782|324344364384564628","99|164|22-0672-0c||4683|228364524544564724","99|564|78+0c82-0o||465161|526544584784825,526544764784825","99|44c|76-0i71-10||13224152|461485711731762","99|854|62+0636-03||1321425191|362629641654661","99|154|76+0o28-0c|87|4451618291|134284438466484765","99|314|87-0657+03||14214291a1|334572639831851871","99|678|64-0o81+1c||1342516281|211246415614646814","99|214|65-0c48-0o62+0o||114252628191|234256485625656681,234256481625656685,234256484621656685,234256484625656685,234256485621656685","99|684|62+0322-0328+03||112242526191|226244264285622659,226244265281622659,226244265284622659,226244265285622659","aa|214|47-0379-0615-06||1142526181b1d1e1|154174415446478775791","aa|724|65-0c28-0696+0c||2242516283|288428454656688964985","aa|934|45-0618-0688+03|23|144151628191|181431451486639684885,181451486639651684885","aa|934|28+0197+0c||1242516181c1d1f1|28853d551586954974,28853d551586954975,28853d551586955971,28853d551586955974","aa|274|45+0c93-0o48-0o|34|1344516281|254434454481636661685931,254434454481636661681935,254454481636654661685931,254454481636654661681935","aa|964|53-0683+0c38+0c13-06||1121465192|135331364384539564764834,135331384539564584764834","aa|164|23-0c82+06|2712|12223141536181|231365435561634668822862,235365435561634668822862","aa|614|87-0325+0322-0639+06||122143518291a1|22425a394551571595814849872,22125a394551575594814849872","aa|914|26-0c29+0o98+0o||112144516182d1|238266291514534662714965984,266291514534568662714965984,244266291514548662714965984,238266291534662714734965984,266291534568662714734965984,266291438464662714734965984,238266291534662734934965984,266291534568662734934965984,266291438464662734934965984","aa|668|52+0o98-0o||124652a1|324344364385524581781985"];
+const SUAVES = '99|384|16+0c68-06||31425461b1|165345364646664685,164345365646664685,165345365646664684,165345365646664685 99|124|88-0882+08|31|13214251a1e1|14454e821841861885 99|424|24+0327-06||112241516191a1|242275444541749 99|654|52+0c82-0o||114251618192|228254454526821,228254454526825,228255454526821 99|578|74+0o18-0o||12224451|144165181344544744,145161181344544744,144164184344545741 99|324|47+0c77-0o|16|1143516291|454476629654771 99|744|52-0c24-0o||24425161|225244522544566,225244522566764 99|864|24+0c21-0o||43516381|215246264464664,215246444464664,215246444644664,215246444644844 99|384|72-0c22-06||2342518191|222358525724759 99|534|71+0c14-06|42|2144516181a1|14416436671473476a,14416436671573476a,144164366714735762,14416436671473576a 99|314|36+0o78-0o|152438|11214351618191|334361536565584784,334361536565764784,361514536565584784,361514536565764784 99|124|74-0c48+0616+0c||2143526182|145164446464484745 99|644|17-0c87+0o||42526391|174349374576875,175349374576875 99|874|47+0c73+0o11-0o||1123435161|114135432476674731 99|124|28+0o88-0o||3141536181b1c1|284428456485685885,285428456485684885,285428456485685884 99|584|12+0c82-0o|23|43516281a1|124324526558825 99|578|74+0o61-0o|27|11224352|411442544615745,415442544611745,415442544614745 99|784|11-0672+03||11213141517192a1|114315331359722759 99|624|75-0317+0c78+06||112241526192|155171424459752785,155175424459752781,154175425459752781,155174425459752781 99|248|82-1c86+1c||1122425261|526544562821865,526544562825861,526544562825865 99|124|74-0371+0627+0c||1221425191a2|144275449474711742,144271449475711742,144274449475711742,145274449474711742 99|424|61+0685-06||134151618191|459611631651855 99|384|66+0612-0c||11224253|125321365622662,121325365622662,124325365622662,125325365622662 99|678|37-0o83-1c||4451618191|334354374536835,336354374635834 99|784|75-0623+0c16-0c||1222425182|161231435454462758,161234435454462758 99|114|42+0385-06||132142516191|134154422459651851,134154422459651855,134155422459651851 99|844|66-0c36-0o||1321425162|321345364626644662,321345364626662824,321345364626666824 99|184|35+0632-0c77+0o||112142516193|329352385729754774,329352385729754776 99|144|42+0672-0c18-0c||112143518191a1|12416118542846a724,12416118542946a724,12416118542a462724 99|124|51-0o77+0o||214251628191a1|144346514715742779 99|754|14+0o48-0c||1143536181|141424446464484728,141424446464485728,145424446464484728,145424446464485728 99|474|72-0c15+0o|65|12214251618191|151322351428454726,155322351428454726 99|184|25+0c82-0o||43516283|254384526558584825 99|154|68-0c72-0612-06||1121445192|125422459484684721,121422459484684725 99|474|72-0c77-0o25+0c||12436183|254428454726751771 99|674|82-0641+0c||1341518391|215248414621649821,214248415649821841,215248411649821841,215248414649821841 99|714|43+0626-0c||112142516181a1|262438464666734 99|484|67-0671+0c||14435191|459651671714734754,459651671715734754 99|484|77-0c72-0612-06||1122435191a1|125422459721754774,121422459725754774 99|384|85-0c24-0o||1122435192|224244529552585851 99|414|48-0o83-0c||21445162|434456485634834 99|364|48-0631+06||132241518191|315331481632669681,311335481632669681,314335481632669681 99|234|88+0627-0c||12224151618191|274539562578861881 99|484|76+0o13-0c||214252618191|134438464736765,135438464736765,135432465739764,134438465736765 99|364|48-0613+06||1322415291|135331481632669681,131335481632669681,134335481632669681,135335481632669681 99|814|17-0821-0c||445191b1c1e1|15417421441545b614 99|134|65-0672-0o||1321426281|154321356521658721,321334356521658721 99|174|47-0612+0674-06|87|15418191a1|12142a451479721741,12442a451479721741 99|578|87-0o18+0o|83|12225481|185352381651855875 99|424|72-0617-1c||114151618191a2|174451479728756,175451479728756 99|234|81-0c57-0627+03||1342528191|278539551575814834,278539551575815834,278539551575811835,278539551575814835 99|714|21+0o78-06||12213142516191|211246444749761785,215246444749761781 99|578|41+0o14-0o||13214352|144344411442544745,144344415442544745 99|528|22-0o18-1c|82|2243526181|184224352385554756,185224352385554756 99|268|22-0c72+06||14214191a2|22924144146172a762,22924144146172276a,22924144146172a76a 99|164|21-1038+0c||44517181c2|214235364384637668 99|624|18-0o76+0o|88|1342528191|164184425441469765,164185425441469764,165181425441469764,165184425441469764 99|614|57-0632+0c||122142518291|325359371571634654,325359551571634654,324359371571635654 99|824|51-0c78-06||112142526171b1|511546564584785845,511546564585784845 99|684|38-0o51-0c||1221446181|314334356381514658 99|174|14-0674-0621+06||1221425193|141214415442479741 99|824|25-0o78+06||134151618191a1|226251528569581781,226251528569761781 99|528|78-0c21+1c|85|1342516191a1|211246264569581781,211246264569761781 99|114|67+0o82-0c||2244516181|314348624646675824,314348646675824844 99|154|11-1071+10||2143527181b1|114314354515557715,115314354515557714,114315354515557714 99|528|82-0o48+0o||12214561|464484666824844864,484666684824844864 99|384|42+0612-0c||22425282|125358422725758 99|434|22-0677+06||1421418291|221252551739751778 99|574|27-0683-0621+06||1441528191|211235251279538834,215235251279538834,211235251279538835,214235251279538835 99|184|35+0652-0c|41|12425481|358384525541561585,358385525541561585 99|414|27-0384+06||114351618291|215246278644678844,215246278644679844 99|678|45+1c14-1c|28|14436181|121141426451624644 99|134|17+0c81-0i||1121415381d1e1|15517435161565e815,15517535161465e815,15517535161565e814 99|574|41+0672-06||15214191a1|211242411549721741 99|258|28-0o12+0c72+0c||134152618191|121284426451659721,121285426451659721 99|254|52+0378-0c37-06||1221445191|371522559571584784 99|614|47-0c75-0o17+0o|86|2144516181a1|17441443647a754774,17541443647a754774,17441443647a755774,17441443647a754775 99|324|68-0o82+0o||41526182a2|358625656685824 99|744|87-0c22+06||1222425181a1|22a268545564572871,222262545561578874,22a262545561578874 99|374|34-0671-0c18+06||145292a1|141161181349715749,14116118134971174a,14116118134971574a 99|578|27+0o81-0o||11445191a2|234255271539814834,23425527153a814834 99|344|73-0631+06||1121445161a1|31437a514714736772,31537a514714736772 99|374|25-0o71-0c||112143516181a1|251514534556574715,251534556574715734,251515534556574714,251556574715734754 99|814|48-0o85+0c|283615|1343516181|481636661681834854,485636661681834854,481636661685834854,484636661685834854 99|274|51-0o13+0o||214252618192|114135314515546578,115134314515546578,114134315515546578 99|184|82-0888+08|6171|11435281a1b1|16556b825844864884 99|268|23-0o84+0c||1121435262|234435631666844864,235435631666844864 99|814|21-0c28-08||4451a1b1c2|21428441545b484614 99|724|75-0648-0o||1141538191a1|25928445148575a,25928545148475a,25928545148575a 99|344|71-0627-03||12224151618191|272544579711742771,272544579715742771 99|254|22-0674-0c||114251628191|228526566744764 99|784|22+0618-0c||1342516181a1|181224258381556585,181224381528556585 99|884|36-0675+0c||12415283a1|32836a661685728754,32836866468572a751 99|748|77-0671+0o||12224151618191|314349372515711772,315349372511711772 99|534|22-0c87-0o||2242516182|224258554576875 99|164|46-0677+0612-0c||1221438192|124428441469742771 99|864|83-0o23+0o|21|1221425162a1|231431466635664834,234435466631664831 99|524|77-0628-0673-06||1421418191a1|252281559731751771 99|354|41-0o17+0c||12436181a2|174374411611646678 99|724|26+0668-06||1421428191|261449461481681744,261449461661681744 99|758|62-1c48+1c17-1c||13425162a1|155174421456481621 99|884|48+0c12-06||1231526181b1|125428456481685 99|274|75-0671+06|18|14214292|511539579711751771 99|358|76+0o83-0o|17|11224353|384532561585765835 99|874|27+0c52-0323+0c||1241526381|231251275528556855,231255271528556855,231255274528556855 99|574|76-0616+06|7861|142141518191|141165341549741761,165341361549741761,145161341549741761,145164341549741761 99|844|37-0c61+0o||2144526191|374415446614644679,374415446615644679 99|154|43+0671+0c78-0o||12446181a1|134438714734756781 99|364|88-0632+03||1521418191|322621641669681881,322621641669861881 99|514|77-0c25+06||1221415282|252548551575771,252548551575774,252548551575775 99|174|61+0o32-0o|41|122142516192|321341444479615646 99|674|41-0c28-06||1441518191a1|241261281415449474,261281415449461474,281415449461474481 99|684|22-0c83-06|11|1342518191|224258631659831,224258659831851,225258631659831,225258659831851 99|414|25-0c22+0o72+0c||112242526181|221256434454725758 99|574|72-0o26+0c||132141516182|226244262521548721 99|684|34-0o37+0c|1185|13435162|321341376626644664,321345376626644664,325341376626644664 99|884|65+0635-0c11+0c||1221528291a1|115131151359652685,115131331359652685,115311331359652685,111315331359652685 99|338|36-0o62+0c|38|1121435361|365621666825844864 99|424|82+0c47-0o||13224361|242271471624646824 99|354|32-0672+0638+06||1142516191a3|32938558472a766784,32a38558472a766784 99|244|51+0c87-0o11+0c||112242516182|115314514548576871,114315514548576871,114314515548576871 99|654|28-0o68-0o62-06||1442618191|256281454481628681,256281454481629681 99|274|57-0614-0c||23425281|145442544578745 99|824|54+0612-06||4153628191|125145344546845 99|224|87+0o81-0o||14426182|258556811831851871,528556811831851871 99|854|27-0c57+0o||456281a1|23627a434574634834 99|428|77-0c11+1c||1341526181a1|111131151456474778,111131155456474778 99|134|73+0c58-0o||4451618191|438584736765784 99|864|62-0312-06|23|2143526182|124324344366628665,125324344366628665,124325344366622665,124325344366628665 99|354|68+0c14-06|87|1122415391a1|125141325622659684,125141325622659685 99|154|81+0i22-09||42526192b1|22635461565b814,22635461565b815 99|328|62-0o14+0c||1321425192|141341372624644679,141341372624645679,141341372625644679 99|314|74+0678+0617-0c||13214293|174349374749761781 99|234|51+0o82-0o|7177|114351618191a1|268511546564824845,269511546564824845 99|884|56+0652+0621-06||11214351618191|214248524544566865,214249524544566865 99|134|47-0677+0342-0c||42536381|154175424445476778,154175425445476778,155175424445476778 99|514|73+0313-0c||13214391a1|134334534569732761 99|758|27-0o41+0o||1121435261|271415442454475,274411442454475,274415442454475,275411442454475 99|624|27+0o84+0c14-0o||2242536181|145274446475644845,145275446475644844 99|644|16-0o22-0c||21445162|165224424444466,165226424444466 99|134|42-0c77+03||122142516181|155421456474778 99|714|42+0c12-0o16+0o||112143516181a1|121165422466734768,125161422466734768,121165422444466748,125161422444466748 99|244|27-0651+03||124152618192|279471515714748776,279471511715748776,279471514715748776,279471515715748776 99|834|22-0o28+0o||1441618291|221241261281538566 99|684|74-0o12+0o||2143516182a1|12542a466484724744,12442a466484724745,12442a466484725744 99|664|21+0o28-0c||112143516181|211246264284464,211246264285464,215246264284464 99|144|77+0661-0c||1321435181|345541614648741772,345544611642744778 99|864|82-0c38-06||12214151618191|361381528569824,381528569581824,361381528569825,381528569581825 99|814|64+0632-03||122241518191|322362614649661 99|664|85-0628+0c||12214151618291|238264285639831851,238265284639831851 99|384|78+0c11-08||314452b1c1|11431451454b585784,11531451454b585784,11431451454b585785 99|748|71-0o68+0o28+0o||112143516281|284446464485681714,281446464485684714 99|424|28-0c21+06||1342518291|211231251284459484,211231251285459484,211231251284459485 99|624|32-0618-0o|4873|13426183|161181328361644666 99|824|42+0c28-1c12-0o||1442516191|121259284426451624,121259285426451624 99|664|62+0c32-0o||1241518292|324441465629641,324629641841865,324629821841865 99|248|52-0o84+1c||1121425262|522544566845861,522544566841865,522544566844865,522544566845865 99|748|77-0o21+1c||1243516281|214234255271471776,214234255451471776,214234254275471776 99|534|41-0627-0o|18|12214251618191|211239275411554576 99|464|72+0615-0c||1221415182a1|15132a351728768,15532a351728768,15132235172a768,15532235172a768 99|684|28+0c86-04||1131425471|281447485644844865,285447485644844865 99|874|68-0o25+0c22-06||12435262|226255454656681854 99|884|71-0428-0c||124151718191c1f1|281447481685714748 99|234|46+0688-06||214252618191|435466484684885,435466664684885,435466664864885,435466664865884 99|834|35-0688+0o38+0c||1243618291|358384634656681881,358384656681854881 99|424|72-0o17-0c78-0o||4252618192a1|154174458725756785 99|758|18-0o78+0o72-0o||1121415492|185359384585725781,184359385585725781,185359385585724781,185359385585725781 99|384|63-0386-06||43526182|336365638664864,336365638664865,336365638665864'.split(' ');
+const FUERTES = 'aa|194|51+0c79-0c82-04||42537183b1|394515557595795824858,395515557595794824858 aa|694|94+1c19-0o||1321436291a1|171191449472674744876944,171191441472649876894944,171191449472744876894944,171191441476649876894944 aa|688|37-1c86+1c|41|14425261a1|331355371636654661861,335351371636654661861,335355371636654661861 aa|914|63+0698-0649-06|13|1521428191|491639662691934961981 aa|914|67-0696+0o||124251628191a1|33a376678714736761961,33a376678736761934961 aa|184|14+0c98-10||13225291b1d1f1|14116542246272174d785981 aa|984|31-0638-0c||13425193e1|311331359381585759784 aa|114|79-0c82-04||12425161718191c1|134155528557591791824,134155557591791824858,314515557591791824858 aa|884|58-0628+0c12-0o|99|214251618291c1e1|124256285324588629652 aa|924|65+0c88+0628-06|19|112144516182|284484628654684855886,284484628655684851886 aa|644|22-0c16-0o96+0o|41|1343516281|161224244444466761961,161224244444466761965,161225244444466761961 aa|424|89-0o18+0o||21445262b1|185444464486664866895,165184444466495694894 aa|678|27-0c61-1c89-1c||132142516281a1|278446615644811842871891,278446611644815842871891,278446614644815842871891 aa|194|21-0i77-0c|93|11445171a1b1f1|15417421541145b754774,15417421141545b754774 aa|254|98+0338-03||214451618191b1|229384522566584784984,229384522566584784985 aa|954|77+0c31+1c24-0c||1221446191a1|242314514549741776974 aa|428|72-0614-0o69-0o||122241528191a1|141165469495694722762 aa|848|21-0o15+0c88+0c||122143538191|151214414448452489681885,151215414448452489681885,151214415448452489681885,151215415448452489681885 aa|874|22+0679-0o|27|1244516191a1|22a524544566591791849,22a524544566595791849,22a525544566591791849 aa|194|15+0c89-08||21445182b1e1|13415417453e572875894,13515417453b578874894 aa|894|57+0616-10||112143517182b1|145164341544578747874 aa|924|22+0658-0c86-0o||43516281a3|22a25428858662a864885,22a26856458662a864885 aa|814|31+0o26-0o|12|12213142516182|264285311511546582848,261281314515546582848 aa|914|62+0c98-0618+06||122142526181e1f1|181385621656688934955984,185384621656688935951984,184385621656688935951984,184384621656688935951985 aa|888|49+0o91-0c||12213141518192a1|449474495711742848911,449475494711742848911 aa|444|28-0c22-0c72+06|55|112145516181|222244251264286424728,222251264286424464728,222251286424464484728 aa|214|67+0395+0614-0c||122144516181|141415446644678954974 aa|364|22+0691-0o|76|132142516291|229511524546564711911,229511524546564711915 aa|74c|89-1019+0i|98|1322435161|174194345376671691891,194345376394671691891,174194345376671871891,194345376394671871891 aa|974|61-0639-0c92+06||112243516191e1|374394611642679924945 aa|694|91-0o23+0c95-0o|49|13224361a1|232636654674911931951,23a636654674911931951 aa|814|31+0o28-06||11223142526181|282315511546564585848,282311515546564585848,282314515546564585848 aa|284|21+0691-0c||11214251718191b2|211242514549588714915,211242514549588715914,211242515549588714914 aa|46c|22+1089-20||14425262|226424521541846871891,226424521541846871895,226424521826851871891,226424521826851871895 aa|654|62-0686+0646-06||15418192a1|461481629689821841861 aa|594|42-0314-06|468136|1243516281a1|124144428575724746771,124144428724746771795,12114142a724744766795 aa|384|11+0667-0c|94|1521425161|114134336365631651671,114314336365631651671 aa|668|98+0o17-1c93+1c||1221455161a1|135154174331636931964984,134154174335636931964984 aa|424|38-0o15-1c||122142618191a2|154354389581728756781 aa|294|26-0654-0395-06||17214191|241269542571771951971 aa|284|24+0c95+0c21-0o|391719|2243516181a2|215242484642658686954 aa|184|46+0674-0351-06|92|1322428191a1|164469481511711742782 aa|794|14-0239-04||224251617191b1d1|12414432636239572275d aa|424|25+0664-0396-06||2242518192a2|22425928264268a945964 aa|248|97-1c81-0o21+0o||1142556181|211415614648676814975,211415614648676815975,211415615648676814975,211415615648676815975 aa|734|77-0c49-06||1322425161a1|232276294494535571771,232276474494535571771,23a276294494535571771,23a276474494535571771 aa|944|61+0c32-1098-0c||43517283d1|325367384614648688984 aa|944|99+0681-0c24+06||11224351618191|248614649672814971995,248614649672814975991,248614649672814975994 aa|964|65-0c32-0392+0c||1144516183|328356655688924944984,328626655688924944984 aa|114|88-0c61+06|9291|2131445261c2|134155414434456614852885,134155434456614634852885,134155456614634654852885 aa|994|95+0c71-0c39-04|77|1531527281|337368395711731751951975,337368395711731931951975 aa|944|87-0c14-0c59-0o|2591|122144516191|144344571591649674876,145344571591649674876,144345571591649674876 aa|728|24-0o85+0c|33|1121445361|244424445476674851875,245424445476674851875,244425445476674851875 aa|194|59+0c99+0c93-10||13225291d1e1|39553d562591791935991 aa|468|77-0c29-0o||1223415361|235251271295435732772,235251271295435736772 aa|894|26-0649-0c81-0c||112241528192a1|269295494562811835869 aa|964|69+0c29-0c82-06||3143516281a1f1|22626a294525668694826 aa|758|53-0c29+0o23+0o||234453|235275294454474532572,235275295454474532572 aa|474|78-0c16-0c91+0o||214352618291|144164448715746782914,144164448715746782915,144165448715746782914,145164448715746782914 aa|544|46-0o72-0c39-0o|4311|112242536181|395461594722744766795,394461595722744766795,395461595722744766795 aa|55c|78-0i39+1032+0i||12234352|322394594722751782955,322395594722751782955 aa|828|24-0c19-1c||1343516281|171191248274476524544,171191248274476854876,171191248274476525544,171191248274476526544 aa|784|75-0691-0o||122143516181b1|432454476711731758915,432454476731758915931,432454476715731758911,432454476715731758914 aa|334|69-0o81-0o39+0c|72|122142516282|368394615631666691814,368394631666691814835 aa|288|65+0o91-1c78+0o||214451618191a1|256584652784914934955 aa|114|89+0i37-10||1531425191b1|13437443b679831851871891,13437443b679835851871891 aa|194|56-0688+0c81+0o|24|112143526181a1|394568594811846864882,394568594815846864882,395568594811846864882,395568594815846864882 aa|714|88-0314-0621+06|16|132243618191|141211411442486684749884 aa|848|44-0c12-0o99-0c||112143518192a1|124144449472771795994 aa|834|23+0379-0626-06|87|1245526191|239264534556574594794855,239264534556574594795855,239264534556574595791855,239264534556574595794855 aa|874|75+0o91-0o|5138|122143516182|456474674715731751914,456474674731751914935,456474674751914935951 aa|174|81-0631+0c|19|143142516181a1|11113115531145a814834856,311331351375571814848876,311331351375676814848874,311331351375614648676814 aa|828|54+0o22+1c29-0o||112144516291|221256274294524544579,221256274295524544579,225256274294524544579,221256274294525544579 aa|124|83-0c29+10||1342517183|291428457491654835854 aa|834|76+0c99-0o||2143526182a1c1|338366395594634762794995,338366395595634762794994,366395538564594762794995,366395538564595762794994 aa|848|61+0o18-0o21-0o||12214351618191|184214414448489611815,184214414449488611815 aa|734|29+0676-0615-0c||12214251618291|134154291439462491765,134154295439462491761,134154291439462495761 aa|828|88+0c19-1c||132131415391|195369394561581855882 aa|484|79+0c71-1017-0c||213143527281|154175458715757774794,155174458715757774794 aa|974|25+0661-0622-03||1521416191a1|226251271471611642679,22a251271471611642679 aa|114|15+0c93-0c38+02||134491a1d2|13415438953d55175178a934,13415438953d73175178a934 aa|248|28-0c86+0392+06||134251628191|261289526566724868924,261289526566724868925 aa|444|29-0694+0o22-0c||142242618191|222271291424479626921941,222271291479626644921941,222291424479491626921941,222291479491626644921941 aa|358|18+0o88+0c12-0o||122242528191|125141161185384482882 aa|994|31+0491-04||1121445171c2|31435c714734757795914,31435c734757795914934,31435c757795914934954,31435c514714757795914 aa|134|27+0i93-0c99-0c||13435182b1|27133463867b935974994,27133563867b934974994 aa|154|68-0398+0681-06|52|14224292|354611631659682811981,354631659682811831981,354659682811831851981 aa|814|28-0621-0c89+0c||31415382a2f1|21424828a615653695895,21524828a615653695894 aa|894|86-0692+0c58+10||1144617182d1|524547564581724868924 aa|114|34+0617+0c91-0c|28|142141516191c1|171315342371711746911,171315346371711742911 aa|444|92-0o89+0o||1421426192|424626651679691891921,424626651679871891921,424626651859871891921 aa|974|91-0c39+0426-04|13|124551718191|264394537568594911935954,264394537568594914935954,264394537568594911931955 aa|744|77-0641+0c93+06||122341528191|414449472775931951975 aa|914|11+0c38-0678+06||114581a1b1c1|11431434b38851471478a aa|228|87-0o59-1c||13234261a1|25653155157459483287a aa|694|98-0c92+0c27-09||44518191a1b1f1|27a64b674924944964985 aa|144|94+0c22-06||1422516191c1f1|22142145248154c681889945 aa|664|19-0395-0c||214252638191|174194332376639935955,194332376394639935955 aa|324|72+0c75-0o28-06||1244516281|288524544564584726751,286524544564585726751,288524544564585726751,288524544564586726751 aa|258|65-0c42-0618-0c|95|1521418191a1|121141161181422451659 aa|924|61-0c32+10||3243517182b1|325367384614648688944 aa|888|24-0c92-0o|8112|12445191a2|24142944145448a724924,24142944145448a724925,24142944145448a725924 aa|554|48-0c85+0682-03|99|11214251638191|259284484685828856881,259284486684828856885 aa|284|22+0c89+0659-0c||213141526183a1c1|225258526562595828868894 aa|628|66-0c96+0o93+0c|99|132151618291a1|232269531668731931965 aa|548|36-0c91-0o32+0c||13234252|322362514715731762911,322362514715731762914,322362514715731762915 aa|834|31-0698+0c||1121445192b1|315342634641669964984,315331362634669964984,311335362634669964984,314335362634669964984 aa|684|75-0392-0661-06||122142538192|415431459484614721752925,415431459485614721752925 aa|744|22-0678-0c18-0c||1221425382|184222448488521725784,185222448488521725784,184222448488521725785,185222448488521725785 aa|428|28-1081+2014+0o||11445161718191|124144286454611657815 aa|858|88-0o57+0o16-1c||1144526291|165336361534554574884,165336361534554574885,165336361534554574886 aa|174|91-0c96-0o|98|12314361b1d1f1|33d374714736761914961,33d374736761914934961 aa|274|84-0o11-0o24-0o||13214151618191a1|114241315511546578841 aa|834|86-0628-0614-0c||144193a2|144261281449461661869,144261289449461661869,144281449461481661869,144289449461481661869 aa|644|39-0c83+0689-06||1442518192|374394679831851871891,374395679831851871891,375394679831851871891 aa|514|11+0c98-0i84+0c||11445281b1c1d1|11431434b385644688845984,11431434b385644688844985 aa|184|99-0612+0c|81|1142516181a1b3|12116542a466768794994 aa|314|91+0c49-06|1361|122142518193d1|334368462491734769911935 aa|364|28+0688-0692-0c|94|1421415191a2|28148162a669681881924,28148162a669681881925 aa|924|31-0639+06||133151618191a1d1|311346371395628641669 aa|864|53+0c28-0378-06||122142526182|256288534555585781838,256288535551585781838,236254288535585781838 aa|684|38-0o63+0632-0o|9961|132142516291a1|325356381554631831859884,321356385554631831859884 aa|214|52-0c84-0o58+0c|88|2144516182a1|248526544564584825844 aa|254|28-0681+0c|523459|1242536281|288455471671815846875,288455471675815846871,288455471675811846875 aa|478|13-0o98-1c||13314251617182|131155174438734756781981 aa|934|17-0411-0c99-0c||1231435171c2d1|11113517153d573954974994 aa|614|94+0c78-0c37-06|13|1123445181|345372648784944964984 aa|584|95-0699-0637-06|39|1341538291|351371559751955974995,351371559751955975994,351371559751955975995 aa|614|92-0c32-0c25+10||1144517282f1|251275324344648677924944 aa|538|94+0o36-0o23-0o||1123425381|235361564662764945965 aa|694|29+0c12-0c86-0i||1121445181b1d1|12514416429446b494861 aa|824|22+0399-04||21425391b1f2|22225527552967b974994 aa|544|92-0c38+03||1422516181a1|388686745921941961981 aa|278|45-1c95-0o||122242526191|426451624644679951975,426451624644679955975,431451679736934954975,435451679736934954975 aa|348|99+0o51-20||113144517181a1|515531577748774794994,515531577748774974994 aa|194|84+0c32-0o|13|1122425292a1|175325344472544849872,175325472524544849872,175321472525544849872,175324472525544849872 aa|284|59-1091-1011-10|79|134351718291|114258314515557591711911,111258311515557591714914 aa|748|24+0o52+0c49-1c||1322435161|225244444471491522776,221245444471491522776 aa|174|82+0c29-0669-06||1431427191a1b1|15429145947149169182485a aa|288|14-0o94+0o||21314553|144345544564584642945,145345544564584642945,144345544564585642945 aa|284|61-0o21+0o|26|1221314152617181a1|21141144258861481584a886,21541144258861481584a886 aa|724|99-0624+06||122241518292|241261428469762795994,241428441469762795994,241261429469762795994 aa|914|67+0624+0c21-0o||122152618391|215249272676935951971,211246278678935951975,211246278679935951975 aa|484|15+0c96-06||123142516381|131151436465738764964 aa|944|81-0c35-0641-0c||12214351618191|352414615631648651814 aa|984|85+0c92+0c28-0o|39|1121314351618191a1|285456481629654688852924 aa|264|31-0c93+0c89+0o||122243516181a1|311335464638664866891934,314334464638666691891935,315334464638666691891934,314335464638666691891934 aa|994|81+0641-06||1121324251617191|415442479774794811846,411442479774794815846,415442479774811846974,411442479774815846974 aa|174|29+0i81-0i||124351a1b1c1f1|15429141545b491614814,15429145b491814834855 aa|614|34+0c19-0o92-0c||3144516281b1|174194346375648924944,194346375394648924944'.split(' ');
+if (typeof module !== 'undefined') module.exports = { NIVELES, SUAVES, FUERTES };
+</script>
+<script>
+/* El reloj en pixel-art. Cada rueda se calcula punto a punto con su ángulo; la luz viene siempre de arriba a la izquierda. */
+const Escena = (() => {
+  const U = 16, T = '#2b1b4d', TAU = Math.PI * 2, M = { l: 12, r: 12, t: 36, b: 12 };
+  /* [luz, base, sombra] de cada rueda por radio: cálidas abajo, frías arriba */
+  const CAL = [null, ['#fff6b0', '#ffd21a', '#dc9a00'], ['#ffd3a1', '#ff8f1f', '#cc5f00'], ['#ffb3b0', '#ff4d5e', '#c4223a']];
+  const FRI = [null, ['#d2fbff', '#2fd3ea', '#0f93ad'], ['#bcd0ff', '#4a7dff', '#234fc9'], ['#ecd0ff', '#b066f8', '#7a2bd0']];
+  const MANO = [['#ff2d95', '#ffb0d8', 'rosa'], ['#1fae4b', '#a5ecb8', 'verde'], ['#3a3350', '#8d84ab', 'negra'], ['#ffffff', '#ffffff', 'blanca']];
+  const SIM = [0, 4, 4, 6], CUADROS = [0, 40, 50, 50];
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return { c, x }; };
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)), INK = rgb(T);
+
+  /* una máscara de puntos con borde de tinta y bisel: así salen ruedas, agujas y llave */
+  function talla(S, dentro, col, fuera) {
+    const m = new Uint8Array(S * S), { c, x } = mk(S, S), im = x.createImageData(S, S), d = im.data, [l, b, s] = col.map(rgb);
+    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) m[j * S + i] = dentro(i + .5 - S / 2, j + .5 - S / 2) ? 1 : 0;
+    const v = (i, j) => i < 0 || j < 0 || i >= S || j >= S ? 0 : m[j * S + i];
+    if (!fuera) for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) if (v(i, j) && !(v(i - 1, j) && v(i + 1, j) && v(i, j - 1) && v(i, j + 1))) m[j * S + i] = 2;
+    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+      let q = null; const k = v(i, j), borde = (a, e) => fuera ? !v(a, e) : v(a, e) === 2;
+      if (k === 2) q = INK; else if (k) q = borde(i - 1, j) || borde(i, j - 1) ? l : borde(i + 1, j) || borde(i, j + 1) ? s : b;
+      else if (fuera && (v(i - 1, j) || v(i + 1, j) || v(i, j - 1) || v(i, j + 1))) q = INK;
+      if (q) { const p = (j * S + i) * 4; d[p] = q[0]; d[p + 1] = q[1]; d[p + 2] = q[2]; d[p + 3] = 255; }
+    }
+    x.putImageData(im, 0, 0); return c;
+  }
+  const guardado = new Map(), una = (k, f) => { let v = guardado.get(k); if (!v) guardado.set(k, v = f()); return v; };
+  const paso = (a, n, sim) => { const p = TAU / sim; return Math.floor((((a % p) + p) % p) / p * n) % n; };
+
+  /* rueda de radio r (8·r dientes), piso 0 cálido o 1 frío, girada a */
+  function rueda(r, piso, a, u = U) {
+    const f = paso(a, CUADROS[r], SIM[r]); return una(['r', r, piso, f, u].join(), () => {
+      const R = r * u, N = 8 * r, add = u * .125, ded = u * .16, raiz = R - ded, an = f * TAU / SIM[r] / CUADROS[r], S = 2 * Math.ceil(R + add + 1), sec = TAU / SIM[r];
+      const buje = r === 1 ? u * .3 : u * .44, llanta = raiz - u * (r === 1 ? .27 : .32), rad = u * (r === 1 ? .11 : .16);
+      return talla(S, (x, y) => { const q = Math.hypot(x, y); if (q > R + add) return false; const g = Math.atan2(y, x) - an;
+        if (q > raiz) { let z = (g * N) % TAU; if (z > Math.PI) z -= TAU; if (z < -Math.PI) z += TAU; return Math.abs(z) < Math.PI * (.66 - .3 * (q - raiz) / (add + ded)); }
+        const k = Math.round(g / sec) * sec, h = g - k;
+        if (piso) return q >= llanta || q <= buje || Math.abs(q * Math.sin(h)) < rad && Math.cos(h) > 0;
+        if (r === 1) return true; const e = r === 2 ? .56 : .6, hx = q * Math.cos(h) - R * e, hy = q * Math.sin(h); return Math.hypot(hx, hy) > R * (r === 2 ? .19 : .16);
+      }, (piso ? FRI : CAL)[r]);
+    });
+  }
+  const sombra = (r, piso, a) => { const f = paso(a, CUADROS[r], SIM[r]); return una(['s', r, piso, f].join(), () => { const o = rueda(r, piso, a), { c, x } = mk(o.width, o.height); x.drawImage(o, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = T; x.fillRect(0, 0, c.width, c.height); return c; }); };
+  /* aguja de estilo antiguo: caña, aro y punta */
+  function aguja(k, a) { const f = paso(a, 120, 1); return una(['a', k, f].join(), () => { const g = f * TAU / 120 - Math.PI / 2, co = Math.cos(g), se = Math.sin(g); return talla(60, (x, y) => { const p = x * co + y * se, q = Math.abs(-x * se + y * co), d = Math.hypot(p - 13, q); return p > -9 && p < 9.5 && q < 1.3 || d < 5 && d > 2.2 || p > 17 && p < 27 && q < (27 - p) * .32 || Math.hypot(p + 8, q) < 2.8 || Math.hypot(p, q) < 3.6; }, k === 3 ? ['#ffffff', '#ffffff', '#c9c4e0'] : [MANO[k][1], MANO[k][0], MANO[k][0]], true); }); }
+  function llave(a) { const f = paso(a, 60, 2); return una('l' + f, () => { const g = f * TAU / 120, co = Math.cos(g), se = Math.sin(g); return talla(40, (x, y) => { const p = Math.abs(x * co + y * se), q = -x * se + y * co, d = Math.hypot(p - 9, q); return d < 6.2 && d > 2.6 || Math.hypot(p, q) < 4.4; }, ['#ffffff', '#d9e2f2', '#8fa0c4'], true); }); }
+  /* tapa del eje: redonda para las sencillas, tuerca para las dobles */
+  function tapa(doble, a) { const f = paso(a, 24, doble ? 6 : 2); return una('t' + doble + f, () => { const g = f * TAU / 24 / (doble ? 6 : 2), c = talla(doble ? 16 : 12, (x, y) => { if (!doble) return Math.hypot(x, y) < 4.6; const h = Math.atan2(y, x) - g, s = TAU / 6, k = h - Math.round(h / s) * s; return Math.hypot(x, y) * Math.cos(k) < 6; }, doble ? ['#ffffff', '#ffe9f4', '#ff9ccb'] : ['#ffffff', '#e6ecf7', '#9aa9c9']), x = c.getContext('2d'); x.fillStyle = T; if (doble) x.fillRect(7, 7, 2, 2); else for (let i = -3; i <= 3; i++) x.fillRect(Math.floor(6 + Math.cos(g) * i * .9), Math.floor(6 + Math.sin(g) * i * .9), 1, 1); return c; }); }
+
+  /* números de 4×6 y flechas de giro de 7×7 */
+  const CIF = { 0: '.##.#..##..##..##..#.##.', 1: '..#..##...#...#...#..###', 2: '.##.#..#...#..#..#..####', 3: '###....#.##....##..#.##.', 4: '#..##..##..#####...#...#', 5: '#####...###....##..#.##.', 6: '.##.#...###.#..##..#.##.', 7: '####...#..#...#..#...#..', 8: '.##.#..#.##.#..##..#.##.', 9: '.##.#..##..#.###...#.##.', ',': '.................#..#...' };
+  const FLE = ['..####.|.#....#|#......|#...###|#....##|.#....#|..####.', '.####..|#....#.|......#|###...#|##....#|#....#.|.####..'];
+  const texto = (x, s, X, Y, col) => { x.fillStyle = col; [...String(s)].forEach((q, k) => [...(CIF[q] || '')].forEach((p, i) => p === '#' && x.fillRect(X + k * 5 + i % 4, Y + (i >> 2), 1, 1))); };
+  const flecha = (x, der, X, Y, col) => { x.fillStyle = col; FLE[der ? 0 : 1].split('|').forEach((f, j) => [...f].forEach((q, i) => q === '#' && x.fillRect(X + i, Y + j, 1, 1))); };
+  const vueltas = (v) => String(Math.round(Math.abs(v) * 100) / 100).replace('.', ',');
+
+  /* ---------- la caja del reloj ---------- */
+  const PALETA = { K: T, r: '#ff4d5e', R: '#c4223a', y: '#ffd21a', o: '#ff8f1f', w: '#ffffff', b: '#3f74ff', c: '#7fd8ff', g: '#35c759', G: '#1c8a3c', p: '#ff7ab8', m: '#a855f7', n: '#b5651d', N: '#7a3d10', l: '#ffe9c4' };
+  const SPR = {
+    pajaro: ['....KKKK......', '...KccccK.....', '..KcccwKcK....', '..KcccKKccKK..', '..KcccccccKooK', 'KKKccccccKKooK', 'KbbKcccccKKKK.', 'KbbbKyyyyK....', '.KbbKyyyyK....', '..KKyyyyK.....', '...KKKKK......', '....o.o.......'],
+    flor: ['..p..', '.pyp.', 'pywyp', '.pyp.', '..p..'], flor2: ['..y..', '.yoy.', 'yowoy', '.yoy.', '..y..'], flor3: ['..c..', '.cbc.', 'cbwbc', '.cbc.', '..c..'], hoja: ['.gg.', 'gggG', 'ggGG', '.GG.'],
+    nube: ['....wwww.......', '..wwwwwwww.....', '.wwwwwwwwwwww..', 'wwwwwwwwwwwwwww', 'wwwwwwwwwwwwwww']
+  };
+  const sprite = (x, n, X, Y) => SPR[n].forEach((f, j) => [...f].forEach((q, i) => { if (PALETA[q]) { x.fillStyle = PALETA[q]; x.fillRect(X + i, Y + j, 1, 1); } }));
+  const caja = (x, X, Y, w, h, c) => { x.fillStyle = c; x.fillRect(X, Y, w, h); };
+  function placa(x, X, Y, w, h, N) {
+    caja(x, X, Y, w, h, '#fff8e6'); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const a = Math.hypot(i - w * .5, j - h * .5); if (Math.floor(a / 5) % 2 && (i + j) % 2) { x.fillStyle = '#fbeecb'; x.fillRect(X + i, Y + j, 1, 1); } }
+    for (let b = 1; b < N.H; b++) for (let a = 1; a < N.W; a++) { const i = X + a * U, j = Y + b * U; caja(x, i - 2, j - 1, 4, 2, '#c3ab78'); caja(x, i - 1, j - 2, 2, 4, '#c3ab78'); caja(x, i - 1, j - 1, 2, 2, '#7d6440'); caja(x, i - 1, j + 2, 2, 1, '#ffffff'); }
+    for (const [a, b] of N.torn) { const c = una('torn', () => { const c = talla(16, (p, q) => Math.hypot(p, q) < 7, ['#ffffff', '#c3cde3', '#8191b5']), g = c.getContext('2d'); g.fillStyle = T; for (let k = -4; k <= 4; k++) g.fillRect(7 + k, 8 - k * .5 | 0, 1, 2); return c; }); x.globalAlpha = .22; caja(x, X + a * U - 5, Y + b * U - 4, 13, 13, T); x.globalAlpha = 1; x.drawImage(c, X + a * U - 8, Y + b * U - 8); }
+    N.manos.forEach((m, k) => { const i = X + m.x * U, j = Y + m.y * U, c = una('esf' + k, () => { const { c, x: g } = mk(34, 34), [q, cl] = k === 3 ? ['#ffffff', '#ffffff'] : MANO[k]; for (let b = 0; b < 34; b++) for (let a = 0; a < 34; a++) { const d = Math.hypot(a - 16.5, b - 16.5); if (d < 16.4) { g.fillStyle = d > 15.2 ? T : d > 12.6 ? q : d > 11.6 ? T : cl === '#ffffff' ? '#efeaff' : cl; g.fillRect(a, b, 1, 1); } } for (let h = 0; h < 12; h++) { const z = h * TAU / 12; g.fillStyle = T; g.fillRect(Math.round(16.5 + Math.cos(z) * 9.6), Math.round(16.5 + Math.sin(z) * 9.6), h % 3 ? 1 : 2, h % 3 ? 1 : 2); } return c; }); x.drawImage(c, i - 17, j - 17); });
+  }
+  function fondo(N, marco) {
+    const w = N.W * U, h = N.H * U, m = marco ? M : { l: 3, r: 3, t: 3, b: 3 }, W = w + m.l + m.r, H = h + m.t + m.b, { c, x } = mk(W, H);
+    if (!marco) { caja(x, 0, 0, W, H, T); placa(x, m.l, m.t, w, h, N); return c; }
+    for (let j = 0; j < H; j++) { x.fillStyle = j < 14 ? '#a9e3ff' : j < 26 ? '#c4edff' : '#def6ff'; x.fillRect(0, j, W, 1); } sprite(x, 'nube', 8, 5); sprite(x, 'nube', W - 27, 9);
+    /* tejado a dos aguas, con tejas de colores */
+    const medio = W / 2, TEJ = ['#ff4d5e', '#ff8f1f', '#ffd21a', '#35c759', '#18bfd0', '#3f74ff', '#a855f7', '#ff4d8d'];
+    for (let j = 0; j < 30; j++) { const an = Math.min(medio, 20 + (medio - 16) * (j / 24)); for (let i = Math.ceil(medio - an); i < medio + an; i++) { const f = Math.floor(j / 5), q = Math.floor((i + (f % 2) * 4) / 8), l = (i + (f % 2) * 4) % 8; x.fillStyle = i < medio - an + 1 || i >= medio + an - 1 || j === 0 ? T : j % 5 === 4 || l === 0 ? 'rgba(43,27,77,.55)' : TEJ[(q + f * 3 + 40) % 8]; if (x.fillStyle === 'rgba(43, 27, 77, 0.55)') { const t = x.fillStyle; x.fillStyle = TEJ[(q + f * 3 + 40) % 8]; x.fillRect(i, j + 1, 1, 1); x.fillStyle = t; } x.fillRect(i, j + 1, 1, 1); } }
+    /* madera */
+    caja(x, 0, 28, W, H - 28, T); caja(x, 1, 29, W - 2, H - 30, '#e39a4d'); for (let j = 30; j < H - 1; j += 4) for (let i = 1; i < W - 1; i++) if ((i * 7 + j * 13) % 11 > 2) { x.fillStyle = (i * 3 + j) % 29 < 4 ? '#f3b56d' : '#d28638'; x.fillRect(i, j, 1, 1); } caja(x, 1, 29, W - 2, 1, '#ffd29a'); caja(x, 1, 29, 1, H - 30, '#ffd29a'); caja(x, W - 2, 30, 1, H - 31, '#a85f1e'); caja(x, 2, H - 2, W - 3, 1, '#a85f1e');
+    caja(x, m.l - 2, m.t - 2, w + 4, h + 4, T); caja(x, m.l - 1, m.t - 1, w + 2, h + 2, '#a85f1e'); placa(x, m.l, m.t, w, h, N);
+    const FL = ['flor', 'flor2', 'flor3']; for (let k = 0, j = m.t + 6; j < H - 12; j += 22, k++) { sprite(x, FL[k % 3], 3, j); sprite(x, 'hoja', 4, j + 8); sprite(x, FL[(k + 1) % 3], W - 8, j); sprite(x, 'hoja', W - 8, j + 8); } for (let k = 0, i = 18; i < W - 16; i += 24, k++) { sprite(x, FL[(k + 2) % 3], i, H - 8); sprite(x, 'hoja', i + 8, H - 8); }
+    /* casita del cuco */
+    const a = Math.round(medio) - 13; caja(x, a - 1, 8, 28, 25, T); caja(x, a, 9, 26, 23, '#fff0c9'); caja(x, a + 4, 12, 18, 20, T); caja(x, a + 5, 13, 16, 18, '#5b2d8f'); return c;
+  }
+
+  /* ---------- una vista: reloj, piezas y movimiento ---------- */
+  function vista(cv, marco) {
+    const x = cv.getContext('2d'), m = marco ? M : { l: 3, r: 3, t: 3, b: 3 }; let N = null, fon = null, p = [], man = [], g = null, tiempo = 0;
+    const V = { marco: m, sitios: null, foco: null, marca: null, elegida: -1, fantasma: null, numeros: false, cuco: 0, get W() { return cv.width; }, get H() { return cv.height; }, get piezas() { return p; }, get manos() { return man; } };
+    V.nivel = (n) => { N = n; fon = fondo(N, marco); cv.width = fon.width; cv.height = fon.height; x.imageSmoothingEnabled = false; p = [{ ...N.motor, ang: 0 }]; man = N.manos.map((_, k) => ({ ang: k * .9 - .6 })); V.sitios = V.foco = V.marca = V.fantasma = null; V.elegida = -1; V.cuco = 0; V.pon([]); };
+    /* piezas nuevas: conserva los ángulos de las que ya estaban y casa los dientes de todas, empezando por la cuerda */
+    V.pon = (l) => {
+      const ant = new Map(p.slice(1).map((q) => [q.x + ',' + q.y + ',' + q.t, q.ang])), mo = p[0]; p = [mo, ...l.map((q) => ({ x: q.x, y: q.y, t: q.t, ang: ant.get(q.x + ',' + q.y + ',' + q.t) || 0 }))]; g = Motor.gira(N, l);
+      const ya = new Set(); for (let r = 0; r < p.length; r++) { if (ya.has(r)) continue; ya.add(r); const cola = [r]; while (cola.length) { const i = cola.shift(), A = p[i]; for (let j = 0; j < p.length; j++) { if (ya.has(j)) continue; const e = Motor.enlaces(A, p[j])[0]; if (!e) continue; ya.add(j); cola.push(j); const B = p[j], NA = 8 * e[0], NB = 8 * e[1], f = Math.atan2(B.y - A.y, B.x - A.x), pA = NA * (f - A.ang), quiere = f + Math.PI - (Math.PI - pA) / NB, d = TAU / NB; let z = (quiere - B.ang) % d; if (z > d / 2) z -= d; if (z < -d / 2) z += d; B.ang += z; } } }
+      return g;
+    };
+    V.anda = (dt) => { tiempo += dt; if (g.atasco) return; p.forEach((q, i) => { if (g.v[i]) q.ang += g.v[i] / 60 * TAU * dt; }); N.manos.forEach((h, k) => { const i = p.findIndex((q, j) => j && q.x === h.x && q.y === h.y); if (i > 0 && g.v[i]) man[k].ang += g.v[i] / 60 * TAU * dt; }); };
+    const X = (a) => m.l + a * U, Y = (b) => m.t + b * U;
+    function disco(q, r, piso, dx, dy, tenue) { const c = rueda(r, piso, q.ang), h = c.width / 2; if (!tenue) { x.globalAlpha = .2; x.drawImage(sombra(r, piso, q.ang), X(q.x) - h + 2 + piso * 2, Y(q.y) - h + 2 + piso * 2); } x.globalAlpha = tenue || 1; x.drawImage(c, X(q.x) - h + dx, Y(q.y) - h + dy); x.globalAlpha = 1; const R = r * U, e = piso ? R - U * (r === 1 ? .3 : .32) : R - U * (r === 1 ? .5 : .38), i = Math.round(X(q.x) + dx + Math.cos(q.ang) * e), j = Math.round(Y(q.y) + dy + Math.sin(q.ang) * e); if (!tenue) { caja(x, i - 2, j - 1, 4, 2, T); caja(x, i - 1, j - 2, 2, 4, T); caja(x, i - 1, j - 1, 2, 2, '#ffffff'); } }
+    const tap = (q, dx = 0, dy = 0) => { const c = tapa(q.t >> 2 && q.t & 3 ? 1 : 0, q.ang); x.drawImage(c, X(q.x) - c.width / 2 + dx, Y(q.y) - c.height / 2 + dy); };
+    V.pinta = () => {
+      x.drawImage(fon, 0, 0); const at = g.atasco, tr = p.map((_, i) => at && g.v[i] !== null ? [Math.round(Math.sin(tiempo * 61 + i * 2) * .9), Math.round(Math.cos(tiempo * 53 + i) * .9)] : [0, 0]);
+      p.forEach((q, i) => { if (q.t >> 2) disco(q, q.t >> 2, 0, ...tr[i]); }); p.forEach((q, i) => { if (!(q.t & 3) && i) tap(q, ...tr[i]); });
+      p.forEach((q, i) => { if (q.t & 3) disco(q, q.t & 3, 1, ...tr[i]); }); p.forEach((q, i) => { if (q.t & 3) tap(q, ...tr[i]); });
+      if (V.elegida > 0 && p[V.elegida]) { const q = p[V.elegida], r = Motor.radio(q.t) * U + 4, n = Math.round(r * 1.1); for (let k = 0; k < n; k++) if ((k + Math.floor(tiempo * 8)) % 4 < 2) { const a = k * TAU / n; caja(x, Math.round(X(q.x) + Math.cos(a) * r) - 1, Math.round(Y(q.y) + Math.sin(a) * r) - 1, 3, 3, T); caja(x, Math.round(X(q.x) + Math.cos(a) * r), Math.round(Y(q.y) + Math.sin(a) * r), 1, 1, '#ffffff'); } }
+      { const c = llave(p[0].ang); x.globalAlpha = .22; x.drawImage(c, X(p[0].x) - 18, Y(p[0].y) - 17); x.globalAlpha = 1; x.drawImage(c, X(p[0].x) - 20, Y(p[0].y) - 20); }
+      N.manos.forEach((h, k) => { const c = aguja(k, man[k].ang); x.drawImage(c, X(h.x) - 30, Y(h.y) - 30); });
+      if (V.numeros) p.forEach((q, i) => { const v = g.v[i]; if (v === null || at) return; const s = vueltas(v), w = s.length * 5 + 11, a = X(q.x) - (w >> 1), b = Y(q.y) - 5; caja(x, a - 1, b - 1, w + 2, 11, T); caja(x, a, b, w, 9, v > 0 ? '#ffffff' : '#ffe27a'); flecha(x, v > 0, a + 1, b + 1, T); texto(x, s, a + 10, b + 2, T); });
+      if (V.sitios) { const lat = Math.floor(tiempo * 3) % 2; for (const s of V.sitios) { const a = X(s.x), b = Y(s.y); if (s.une) { caja(x, a - 5, b - 5, 10, 10, T); caja(x, a - 4, b - 4, 8, 8, lat ? '#5cf08a' : '#1fd45f'); caja(x, a - 1, b - 1, 2, 2, T); } else { caja(x, a - 3, b - 3, 6, 6, T); caja(x, a - 2, b - 2, 4, 4, '#ffffff'); } } }
+      if (V.fantasma) { const q = { ...V.fantasma, ang: 0 }; if (q.t >> 2) disco(q, q.t >> 2, 0, 0, 0, .72); if (q.t & 3) disco(q, q.t & 3, 1, 0, 0, .72); }
+      if (V.marca) { const a = X(V.marca.x), b = Y(V.marca.y), e = 10 + Math.round(Math.sin(tiempo * 6) * 2); for (const [i, j] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { caja(x, a + i * e - (i > 0 ? 6 : 0), b + j * e - 1, 6, 3, T); caja(x, a + i * e - 1, b + j * e - (j > 0 ? 6 : 0), 3, 6, T); caja(x, a + i * e - (i > 0 ? 5 : 0), b + j * e, 5, 1, '#ffe14d'); caja(x, a + i * e, b + j * e - (j > 0 ? 5 : 0), 1, 5, '#ffe14d'); } }
+      if (V.foco) { const a = X(V.foco.x), b = Y(V.foco.y); x.strokeStyle = T; x.lineWidth = 1; x.strokeRect(a - 7.5, b - 7.5, 15, 15); x.strokeStyle = '#ffffff'; x.strokeRect(a - 6.5, b - 6.5, 13, 13); }
+      if (at) { const A = p[at[0]], B = p[at[1]], e = Motor.enlaces(A, B)[0], k = e ? e[0] / (e[0] + e[1]) : .5, a = Math.round(X(A.x + (B.x - A.x) * k)), b = Math.round(Y(A.y + (B.y - A.y) * k)), n = Math.floor(tiempo * 9) % 3; for (let i = 0; i < 8; i++) { const z = i * TAU / 8 + n * .3, l = 8 + (i + n) % 3 * 5; for (let r = 3; r < l; r++) caja(x, Math.round(a + Math.cos(z) * r) - 2, Math.round(b + Math.sin(z) * r) - 2, 4, 4, T); for (let r = 3; r < l; r++) caja(x, Math.round(a + Math.cos(z) * r) - 1, Math.round(b + Math.sin(z) * r) - 1, 2, 2, r < 6 ? '#ffffff' : (i + n) % 2 ? '#ffd21a' : '#ff4d5e'); } }
+      if (marco) { const a = Math.round(cv.width / 2) - 13, k = Math.max(0, Math.min(1, V.cuco)); if (k > 0) { x.save(); x.beginPath(); x.rect(a - 6, 10, 40, 21); x.clip(); sprite(x, 'pajaro', a + 6, Math.round(32 - 15 * k)); x.restore(); caja(x, a - 4, 13, 8, 18, T); caja(x, a - 3, 14, 6, 16, '#ff8f1f'); caja(x, a + 22, 13, 8, 18, T); caja(x, a + 23, 14, 6, 16, '#ff8f1f'); } else { caja(x, a + 5, 13, 16, 18, '#ff8f1f'); caja(x, a + 12, 13, 2, 18, '#a84e00'); for (const q of [a + 8, a + 17]) { caja(x, q - 1, 18, 3, 2, '#ff4d8d'); caja(x, q, 20, 1, 1, '#ff4d8d'); caja(x, q, 23, 1, 4, '#ffd21a'); } } }
+    };
+    V.hueco = (px, py) => ({ x: (px - m.l) / U, y: (py - m.t) / U });
+    return V;
+  }
+  /* dibujo suelto de una pieza para la bandeja */
+  function icono(t, u = [0, 13, 11, 9][Motor.radio(t)]) { const r = Motor.radio(t), S = 2 * Math.ceil(r * u + u * .125 + 2), { c, x } = mk(S, S), pon = (r, piso) => { const o = rueda(r, piso, 0, u); x.drawImage(o, (S - o.width) / 2, (S - o.height) / 2); }; if (t >> 2) pon(t >> 2, 0); if (t & 3) pon(t & 3, 1); const d = t >> 2 && t & 3; x.fillStyle = T; x.fillRect(S / 2 - (d ? 3 : 2), S / 2 - (d ? 3 : 2), d ? 6 : 4, d ? 6 : 4); x.fillStyle = d ? '#ff9ccb' : '#ffffff'; x.fillRect(S / 2 - (d ? 2 : 1), S / 2 - (d ? 2 : 1), d ? 4 : 2, d ? 4 : 2); return c; }
+  /* esfera pequeña para las tarjetas: aguja que ya gira como debe */
+  function esfera(cv, k, a) { const x = cv.getContext('2d'); x.clearRect(0, 0, 34, 34); x.drawImage(una('esfera' + k, () => { const { c, x: g } = mk(34, 34); for (let b = 0; b < 34; b++) for (let a = 0; a < 34; a++) { const d = Math.hypot(a - 16.5, b - 16.5); if (d < 16.6) { g.fillStyle = d > 15.4 ? T : d > 12.8 ? MANO[k][0] : d > 11.8 ? T : '#ffffff'; g.fillRect(a, b, 1, 1); } } for (let h = 0; h < 12; h++) { const z = h * TAU / 12; g.fillStyle = T; g.fillRect(Math.round(16.5 + Math.cos(z) * 9.8), Math.round(16.5 + Math.sin(z) * 9.8), 1, 1); } return c; }), 0, 0); const g = a - Math.PI / 2; x.fillStyle = T; for (let r = -3; r < 9.5; r += .5) x.fillRect(Math.round(16.5 + Math.cos(g) * r) - 1, Math.round(16.5 + Math.sin(g) * r) - 1, 3, 3); x.fillStyle = k === 3 ? '#ffffff' : MANO[k][0]; for (let r = -2; r < 8.5; r += .5) x.fillRect(Math.round(16.5 + Math.cos(g) * r), Math.round(16.5 + Math.sin(g) * r), 1, 1); }
+  return { U, T, CAL, FRI, MANO, mk, vista, icono, esfera, vueltas, FLE, rueda, sprite, SPR };
+})();
+</script>
+<script>
+/* Sonido sintetizado y ya mezclado: cada ruido se calcula entero una vez y suena como una sola grabación, sin osciladores en
+   vivo, eco ni compresor. Así no hay chasquidos ni saturación en el móvil (lección de «La caja de música»). */
+const Sonido = (() => {
+  let ctx = null, maestro = null, mudo = false; const vivas = new Set(), banco = new Map(), hz = (m) => 440 * Math.pow(2, (m - 69) / 12), TOPE = .55;
+  /* suma en s un tono que se apaga: [múltiplo, fuerza, segundos] por armónico */
+  function tono(s, R, t, f, vol, partes, sube = .003) {
+    for (const [k, v, dur] of partes) { if (f * k > Math.min(9500, R * .45)) continue; const q = Math.round(t * R), n = Math.min(s.length - q, Math.round(dur * R)), a = Math.max(1, Math.round(sube * R)), w = 2 * Math.PI * f * k / R; for (let i = 0; i < n; i++) s[q + i] += Math.sin(w * i) * v * vol * Math.min(1, i / a) * Math.exp(-5 * i / n) * Math.min(1, (n - i) / (R * .006)); }
+  }
+  /* ruido filtrado de golpe: raspado de metal o madera */
+  function roce(s, R, t, dur, f, vol) { const q = Math.round(t * R), n = Math.min(s.length - q, Math.round(dur * R)), a = 2 * Math.PI * f / R; let b = 0, l = 0, z = 1234567; for (let i = 0; i < n; i++) { z = (z * 1103515245 + 12345) % 2147483648; const x = z / 1073741824 - 1, h = x - l - 1.1 * b; b += Math.min(.9, a) * h; l += Math.min(.9, a) * b; s[q + i] += b * vol * Math.min(1, i / (R * .002)) * Math.exp(-4.5 * i / n) * Math.min(1, (n - i) / (R * .006)); } }
+  const METAL = [[1, 1, .16], [2.76, .5, .1], [5.4, .22, .05]], CAMPANA = [[.5, .3, 2.4], [1, 1, 2], [1.19, .35, 1.4], [2, .5, 1.2], [2.74, .28, .8], [3.76, .16, .5]], TIN = [[1, 1, .9], [2.4, .35, .5], [4.5, .12, .25]];
+  /* flauta del cuco: tono con un poco de soplo */
+  function flauta(s, R, t, m, dur, vol) { const q = Math.round(t * R), n = Math.round(dur * R), w = 2 * Math.PI * hz(m) / R; let z = 99, l = 0; for (let i = 0; i < n && q + i < s.length; i++) { z = (z * 1103515245 + 12345) % 2147483648; l += .2 * (z / 1073741824 - 1 - l); const e = Math.min(1, i / (R * .025), (n - i) / (R * .06)); s[q + i] += (Math.sin(w * i) + .16 * Math.sin(2 * w * i) + .07 * Math.sin(3 * w * i) + l * .1) * vol * e; } }
+  function banda(s, R, t, m, dur, vol) { const q = Math.round(t * R), n = Math.round(dur * R * .94); for (let k = 1; k <= 13 && hz(m) * k < 7000; k += 2) { const w = 2 * Math.PI * hz(m) * k / R, v = vol / k; for (let i = 0; i < n && q + i < s.length; i++) s[q + i] += Math.sin(w * i) * v * Math.min(1, i / (R * .006), (n - i) / (R * .03)) * (1 - .25 * i / n); } }
+  const HACE = {
+    toque: [.12, (s, R) => tono(s, R, 0, 1500, .3, [[1, 1, .05], [2.3, .3, .03]])],
+    pon1: [.3, (s, R) => { roce(s, R, 0, .03, 3000, .5); tono(s, R, .004, 1050, .42, METAL); }], pon2: [.34, (s, R) => { roce(s, R, 0, .035, 2300, .5); tono(s, R, .004, 760, .45, METAL); }], pon3: [.4, (s, R) => { roce(s, R, 0, .04, 1700, .5); tono(s, R, .004, 540, .5, METAL); }],
+    quita: [.26, (s, R) => { tono(s, R, 0, 620, .34, METAL); tono(s, R, .07, 930, .28, METAL); }],
+    no: [.3, (s, R) => { tono(s, R, 0, 210, .5, [[1, 1, .12], [2, .4, .08]]); tono(s, R, .1, 165, .5, [[1, 1, .16], [2, .4, .1]]); }],
+    bien: [1.1, (s, R) => { tono(s, R, 0, hz(88), .3, TIN); tono(s, R, .09, hz(93), .32, TIN); }],
+    /* atasco: carraca y muelle que salta */
+    atasco: [1, (s, R) => { for (let i = 0; i < 5; i++) { roce(s, R, i * .045, .03, 2100 - i * 220, .6); tono(s, R, i * .045, 430 - i * 40, .24, METAL); } let f = 0; const q = Math.round(.25 * R), n = Math.round(.7 * R); for (let i = 0; i < n; i++) { const u = i / n; f += 2 * Math.PI * (170 + 90 * Math.sin(u * 62 * (1 - u * .4)) + 160 * (1 - u)) / R; s[q + i] += (Math.sin(f) + .3 * Math.sin(2 * f)) * .34 * Math.min(1, i / (R * .01)) * (1 - u) * (1 - u); } }],
+    /* victoria: cuco, los cuartos de Westminster (1793) en campanas y fanfarria corta */
+    gana: [7.6, (s, R) => {
+      for (const t of [0, .72]) { flauta(s, R, t, 79, .2, .3); flauta(s, R, t + .27, 75, .3, .3); }
+      [68, 66, 64, 59].forEach((m, i) => tono(s, R, 1.55 + i * .36, hz(m + 12), .3, CAMPANA, .002));
+      const p = .13, t0 = 3.15; for (const [i, m, d] of [[0, 71, 1], [1, 71, 1], [2, 71, 1], [3, 76, 3], [6, 71, 1], [7, 76, 1], [8, 80, 1], [9, 83, 4], [13, 80, 1], [14, 83, 1], [15, 88, 7]]) banda(s, R, t0 + i * p, m, d * p, .15); for (const [i, m, d] of [[3, 68, 3], [9, 76, 4], [15, 80, 7], [15, 76, 7]]) banda(s, R, t0 + i * p, m, d * p, .07); for (const [i, m, d] of [[0, 52, 2.6], [3, 52, 2.6], [6, 59, 2.6], [9, 56, 3.6], [13, 59, 1.8], [15, 52, 7]]) banda(s, R, t0 + i * p, m, d * p, .13); for (const m of [76, 80, 83, 88]) tono(s, R, t0 + 15 * p, hz(m), .13, CAMPANA, .002); }]
+  };
+  function calcula(n, R) { const k = n + R; if (banco.has(k)) return banco.get(k); const [d, f] = HACE[n], s = new Float32Array(Math.ceil(d * R)); f(s, R); let pico = 0; for (const x of s) pico = Math.max(pico, Math.abs(x)); if (pico > TOPE) for (let i = 0; i < s.length; i++) s[i] *= TOPE / pico; for (let i = 0, z = Math.round(.01 * R); i < z; i++) s[s.length - 1 - i] *= i / z; banco.set(k, s); return s; }
+  function abre() { if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { ctx = new C({ latencyHint: 'interactive' }); } catch (e) { return null; } maestro = ctx.createGain(); maestro.gain.value = mudo ? 0 : 1; maestro.connect(ctx.destination); /* la melodía larga, preparada en un rato libre */ setTimeout(() => calcula('gana', ctx.sampleRate), 500); } if (ctx.state !== 'running') ctx.resume().catch(() => {}); return ctx; }
+  function suena(n) {
+    if (mudo || !abre()) return; if (n === 'gana' || n === 'atasco' || vivas.size > 2) para(); const m = calcula(n, ctx.sampleRate), b = ctx.createBuffer(1, m.length, ctx.sampleRate); b.getChannelData(0).set(m);
+    const s = ctx.createBufferSource(), g = ctx.createGain(), v = { s, g }; s.buffer = b; s.connect(g); g.connect(maestro); vivas.add(v); s.onended = () => { g.disconnect(); vivas.delete(v); }; s.start(ctx.currentTime + .01); Sonido.ultimo = n;
+  }
+  /* baja en suave: cortar en seco también chasquea */
+  function para() { for (const { s, g } of vivas) { g.gain.setTargetAtTime(0, ctx.currentTime, .012); s.stop(ctx.currentTime + .08); } vivas.clear(); }
+  function silencia(v) { mudo = v; if (maestro) maestro.gain.setTargetAtTime(v ? 0 : 1, ctx.currentTime, .02); if (v) para(); }
+  return { suena, para, silencia, calcula, HACE, ultimo: '' };
+})();
+</script>
+<script>
+/* Papelillos a pantalla completa (los de «El islote de Gardner», recogidos). */
+const Papelillos = (() => {
+  const c = document.createElement('canvas'); c.className = 'papel'; c.setAttribute('aria-hidden', 'true'); document.body.append(c); const g = c.getContext('2d');
+  const mide = () => { c.width = innerWidth; c.height = innerHeight; }; mide(); addEventListener('resize', mide);
+  const COL = ['#ff4d5e', '#ffd21a', '#18bfd0', '#3f74ff', '#ff8f1f', '#a855f7', '#35c759', '#ffffff', '#ff4d8d']; let v = [], anda = false;
+  const uno = (x, y, vx, vy) => { const s = Math.random() < .17; v.push({ x, y, vx, vy, c: COL[Math.floor(Math.random() * COL.length)], f: Math.random() * 6, w: s ? 3 : 5 + Math.random() * 5, l: s ? 26 + Math.random() * 30 : 6 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .25 }); };
+  function cuadro() {
+    g.clearRect(0, 0, c.width, c.height);
+    v = v.filter((t) => { t.vy += .22; t.vx *= .985; if (t.vy > 3.2) t.vy *= .93; t.f += .17; t.r += t.vr; t.x += t.vx + Math.sin(t.f * .4) * .9; t.y += t.vy;
+      g.save(); g.translate(Math.round(t.x), Math.round(t.y)); g.rotate(t.r); g.fillStyle = t.c; const w = Math.max(1, Math.abs(Math.cos(t.f)) * t.w); g.fillRect(-w / 2, 0, w, t.l); g.restore(); return t.y < c.height + 40; });
+    if (v.length) requestAnimationFrame(cuadro); else { anda = false; g.clearRect(0, 0, c.width, c.height); }
+  }
+  function salva(k) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const w = innerWidth, h = innerHeight; for (let i = 0; i < 90 * k; i++) { uno(0, h, 3 + Math.random() * 10, -(10 + Math.random() * 13)); uno(w, h, -(3 + Math.random() * 10), -(10 + Math.random() * 13)); }
+    if (!anda) { anda = true; requestAnimationFrame(cuadro); }
+  }
+  return { salva, limpia: () => { v = []; } };
+})();
+</script>
+<script>
+/* Pantalla y controles. */
+(() => {
+  const $ = (i) => document.getElementById(i), T = Escena.T, U = Escena.U, CLAVE = 'el-taller-del-relojero', CALMA = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GRUPOS = [['Taller · un solo piso', '#fff0c2', '#ffd76a'], ['Relojería · dos pisos', '#d9f1ff', '#93d6ff'], ['La torre · tres agujas', '#ffe0ea', '#ffb3cb'], ['La catedral · los más difíciles', '#eadcff', '#cdaeff']];
+  const NOMBRES = ['El despertador', 'El reloj de la cocina', 'El reloj de bolsillo', 'El reloj del colegio', 'El reloj del abuelo', 'El reloj de cuco', 'El reloj de la botica', 'El reloj de la estación', 'El reloj del barco', 'El reloj de péndulo', 'El reloj del relojero', 'El carillón', 'El reloj de la plaza', 'El reloj del ayuntamiento', 'El reloj del faro', 'El reloj del puerto', 'El reloj del observatorio', 'Un reloj de verdad', 'El reloj del teatro', 'Los cuatro vientos', 'El reloj de la reina', 'El reloj astronómico', 'El reloj del laberinto', 'El reloj imposible'];
+  const TODOS = SUAVES.concat(FUERTES), COLOR = [null, ['amarilla', 'celeste'], ['naranja', 'azul'], ['roja', 'morada']];
+  const lee = (k, d) => { try { const v = localStorage.getItem(CLAVE + ':' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+  const graba = (k, v) => { try { localStorage.setItem(CLAVE + ':' + k, JSON.stringify(v)); } catch (e) { /* sin guardado */ } };
+
+  /* ---------- iconos de 11×11 ---------- */
+  const DIB = {
+    des: '...#.......|..##.......|.#######...|########...|.#######...|..##..###..|...#...##..|.......##..|......###..|..######...|..####.....',
+    vac: '....###....|.#########.|.#########.|...........|..#######..|..#.#.#.#..|..#.#.#.#..|..#.#.#.#..|..#.#.#.#..|..#######..|...#####...',
+    num: '...####..#.|..#....#.#.|.#......##.|.#.....###.|...........|.##...#.##.|..#..#....#|..#..#...#.|..#..#..#..|..#..#.#...|.###.#.####',
+    pista: '...#####...|..#######..|.####.####.|.###...###.|.####.####.|..#######..|...#####...|...#####...|...........|...#####...|....###....',
+    son: '.....#...#.|....##.#..#|...###..#.#|######..#.#|######..#.#|######..#.#|######..#.#|...###..#.#|....##.#..#|.....#...#.|...........',
+    mudo: '.....#.....|....##.....|...###.#..#|######..##.|######..##.|######..##.|######.#..#|...###.....|....##.....|.....#.....|...........',
+    ayuda: '...#####...|..##...##..|..##...##..|.......##..|......##...|.....##....|.....##....|...........|.....##....|.....##....|...........',
+    der: '...........|...####..#.|..#....#.#.|.#......##.|.#.....###.|.#.........|.#.........|.#.......#.|..#.....#..|...#####...|...........',
+    izq: '...........|.#..####...|.#.#....#..|.##......#.|.###.....#.|.........#.|.........#.|.#.......#.|..#.....#..|...#####...|...........'
+  };
+  const hecho = {}; const icono = (n, alt = '') => { if (!hecho[n]) { const { c, x } = Escena.mk(11, 11); DIB[n].split('|').forEach((f, j) => [...f].forEach((q, i) => { if (q === '#') { x.fillStyle = T; x.fillRect(i, j, 1, 1); } })); hecho[n] = c.toDataURL(); } return `<img class="ico" alt="${alt}" src="${hecho[n]}">`; };
+  const rot = (b, i, t) => { b.innerHTML = icono(i) + (t ? `<span>${t}</span>` : ''); };
+  const giro = (v) => icono(v > 0 ? 'der' : 'izq', v > 0 ? 'a derechas' : 'a izquierdas') + `<span>${Escena.vueltas(v)}</span>`;
+
+  /* ---------- partida ---------- */
+  let P = null, piezas = [], hist = [], sel = null, ayudado = false, fin = false, afina = 0, paso = 0, antes = 0, cursor = null, numeros = lee('numeros', CALMA);
+  let mudo = lee('mudo', false), logros = lee('logros', {});
+  const V = Escena.vista($('reloj'), true), tres = (n) => '★★★'.slice(0, n), copia = (l) => l.map((p) => ({ x: p.x, y: p.y, t: p.t }));
+  const hoy = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+  const deNivel = (i) => ({ ...Motor.lee(NIVELES[i]), clave: 'r' + (i + 1), i, nombre: `${i + 1} · ${NOMBRES[i]}` });
+  const deHoy = () => { const f = new Date(); return { ...Motor.lee(Motor.delDia(f, SUAVES, FUERTES).r), clave: 'dia ' + hoy(), nombre: 'Reloj del día · ' + f.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }) }; };
+  const deSemilla = (s) => ({ ...Motor.lee(TODOS[(s - 1) % TODOS.length]), clave: 'azar ' + s, semilla: s, nombre: 'Reloj al azar' });
+  const verdad = () => P.i === 17, mano = (k) => verdad() ? (P.manos[k].v === 1 ? 'el horario' : 'el minutero') : 'la aguja ' + Escena.MANO[k][2], May = (t) => t[0].toUpperCase() + t.slice(1);
+  const rueda = (t) => { const w = t >> 2, f = t & 3; return w && f ? `la doble ${COLOR[w][0]} de ${w * 8} y ${COLOR[f][1]} de ${f * 8}` : w ? `la rueda ${COLOR[w][0]} de ${w * 8}` : `la rueda ${COLOR[f][1]} de ${f * 8}`; };
+  const quedan = (t) => (P.bandeja[t] || 0) - piezas.filter((p) => p.t === t).length;
+  const dice = (t) => { $('msg').innerHTML = '<span>' + t + '</span>'; };
+  const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+
+  function legal(l) { const ok = []; for (const p of l) { if (!p || !Number.isInteger(p.x) || !Number.isInteger(p.y) || !P.bandeja[p.t] || Motor.pega(P, ok, p) || ok.filter((q) => q.t === p.t).length >= P.bandeja[p.t]) return false; ok.push(p); } return true; }
+  function empezar(p, repetir) {
+    Papelillos.limpia(); Sonido.para(); P = p; piezas = []; hist = []; sel = null; ayudado = fin = false; afina = paso = antes = 0; cursor = null;
+    const g = lee('partida', null); if (!repetir && g && g.clave === p.clave && Array.isArray(g.piezas) && legal(g.piezas) && Array.isArray(g.hist)) { piezas = copia(g.piezas); hist = g.hist.filter((h) => Array.isArray(h) && legal(h)).map(copia); ayudado = !!g.ayudado; afina = g.afina || 0; if (!afina && Motor.resuelto(P, piezas)) { piezas = []; hist = []; ayudado = false; } }
+    V.nivel(P); V.numeros = numeros; montar(); medir(); cambia(); guardar(); niveles();
+    dice(piezas.length ? 'Sigues donde lo dejaste.' : !Object.keys(logros).length ? '¿Primera vez? Mira <button data-como>Cómo se juega</button> o toca una pieza de la bandeja.' : verdad() ? 'Un reloj de verdad: mientras el horario da una vuelta, el minutero da doce.' : P.i === 6 ? 'Novedad: piezas dobles y ruedas frías, que van en el piso de arriba.' : P.i === 12 ? 'Ahora hay tres agujas a la vez.' : 'Toca una pieza de la bandeja y luego un agujero.');
+  }
+  const guardar = () => graba('partida', { clave: P.clave, nivel: P.i, semilla: P.semilla, piezas, hist: hist.slice(-60), ayudado, afina });
+
+  /* ---------- bandeja y tarjetas ---------- */
+  let botones = [], metas = [];
+  const nMeta = (n) => n > 3 ? ' muchas' : '';
+  function tarjetas(caja, manos, nom) {
+    caja.textContent = ''; caja.className = 'metas' + nMeta(manos.length + 1); caja.style.setProperty('--n', manos.length + 1); const cu = document.createElement('div'); cu.className = 'meta cuerda'; cu.innerHTML = `<div><b>${giro(Motor.VUELTA)}</b><small>la cuerda</small></div>`; caja.append(cu);
+    return manos.map((m, k) => { const d = document.createElement('div'); d.className = 'meta'; d.style.setProperty('--c', ['#ffe3f2', '#dff8e6', '#e4e1ee', '#ffffff'][k]); d.innerHTML = `<canvas width="34" height="34"></canvas><div><b>${giro(m.v)}</b><small></small></div>`; d.title = nom(k); caja.append(d); return { d, cv: d.querySelector('canvas'), s: d.querySelector('small'), m, k }; });
+  }
+  function alDia(l, ag, atasco) { l.forEach(({ d, s, m, k }) => { const a = ag[k]; d.className = 'meta ' + a.est; const t = atasco ? 'atascada' : a.v === null ? 'parada' : 'va ' + icono(a.v > 0 ? 'der' : 'izq', a.v > 0 ? 'a derechas' : 'a izquierdas') + Escena.vueltas(a.v); if (s.dataset.t !== t) { s.dataset.t = t; s.innerHTML = t; } d.setAttribute('aria-label', `${Escena.MANO[k][2]}: pide ${Escena.vueltas(m.v)} a ${m.v > 0 ? 'derechas' : 'izquierdas'}`); }); }
+  const letrero = (t) => { const w = t >> 2, f = t & 3; return (w ? `<i style="background:${['', '#ffd21a', '#ff8f1f', '#ff8a92'][w]}">${w * 8}</i>` : '') + (f ? `<i style="background:${['', '#6fe3f3', '#94b1ff', '#d3a6ff'][f]}">${f * 8}</i>` : ''); };
+  function montar() {
+    metas = tarjetas($('metas'), P.manos, (k) => May(mano(k))); const b = $('bandeja'); b.textContent = '';
+    const orden = Object.keys(P.bandeja).map(Number).sort((a, c) => (!!(a >> 2 && a & 3) - !!(c >> 2 && c & 3)) || (!(a >> 2) - !(c >> 2)) || Motor.radio(a) - Motor.radio(c) || a - c);
+    botones = orden.map((t) => { const q = document.createElement('button'); q.dataset.t = t; q.append(Escena.icono(t)); const d = document.createElement('span'); d.className = 'd'; d.innerHTML = letrero(t); q.append(d, document.createElement('em')); b.append(q); return q; });
+    $('nombre').textContent = P.nombre;
+  }
+  /* pone al día todo lo que depende de las piezas */
+  function cambia() {
+    const g = V.pon(piezas), ag = Motor.agujas(P, piezas, g); alDia(metas, ag, g.atasco); V.marca = null; pintar(); return { g, ag };
+  }
+  function pintar() {
+    $('cuenta').innerHTML = `Piezas: ${piezas.length} · <span class="est">★★★</span> con ${P.min}`; $('mandos').hidden = fin; $('gana').hidden = !fin; $('bDes').disabled = !hist.length; $('bVac').disabled = !piezas.length; $('bNum').classList.toggle('on', numeros); $('bNum').setAttribute('aria-pressed', numeros);
+    botones.forEach((b) => { const t = +b.dataset.t, n = quedan(t), act = sel && sel.de < 0 && sel.t === t; b.className = (act ? 'act' : '') + (n ? '' : ' nada') + (b.dataset.luz ? ' luz' : ''); b.lastChild.textContent = '×' + n; b.setAttribute('aria-pressed', !!act); b.setAttribute('aria-label', `${May(rueda(t))}, ${n ? plural(n, 'queda', 'quedan') : 'no queda ninguna'}`); });
+    V.elegida = sel && sel.de >= 0 ? sel.de + 1 : -1; V.fantasma = null; const otras = sel ? piezas.filter((_, i) => i !== sel.de) : null; V.sitios = sel && !fin ? Motor.sitios(P, otras, sel.t).filter((s) => sel.de < 0 || s.x !== piezas[sel.de].x || s.y !== piezas[sel.de].y) : null;
+  }
+  const suelta = () => { if (sel) { sel = null; pintar(); } };
+  const sinLuz = () => botones.forEach((b) => delete b.dataset.luz);
+
+  /* ---------- poner, mover y quitar ---------- */
+  function apunta() { hist.push(copia(piezas)); if (hist.length > 60) hist.shift(); paso = 0; sinLuz(); }
+  function coge(t, de) { if (fin) return; if (de < 0 && !quedan(t)) { Sonido.suena('no'); suelta(); dice('De esa no quedan más: toca una de las que ya has puesto para moverla.'); return; } sel = { t, de }; Sonido.suena('toque'); pintar(); const g = Motor.gira(P, piezas), v = de >= 0 ? g.v[de + 1] : null;
+    dice(!V.sitios.length ? `Ahora mismo ${rueda(t)} no cabe en ningún ${de < 0 ? 'sitio' : 'otro sitio. Tócala otra vez para quitarla'}.` : de < 0 ? `${May(rueda(t))}: toca un agujero encendido.` : `${May(rueda(t))}${v !== null && !g.atasco ? `: ${Escena.vueltas(v)} ${Escena.vueltas(v) === '1' ? 'vuelta' : 'vueltas'} a ${v > 0 ? 'derechas' : 'izquierdas'}` : ''}. Elige otro agujero o tócala otra vez para quitarla.`); }
+  function poner(x, y) { const p = { x, y, t: sel.t }, mueve = sel.de; apunta(); if (mueve >= 0) piezas = piezas.map((q, i) => i === mueve ? p : q); else piezas = [...piezas, p]; sel = null; const bien0 = antes; const { g, ag } = cambia(); guardar(); tras(g, ag, piezas.indexOf(p), bien0); }
+  function quitar(i) { const p = piezas[i]; apunta(); piezas = piezas.filter((_, j) => j !== i); sel = null; const { g, ag } = cambia(); antes = ag.filter((a) => a.est === 'bien').length; guardar(); Sonido.suena('quita'); if (gana(g, ag)) return; dice(`Quitada ${rueda(p.t)}.` + (g.atasco ? ' Sigue atascado.' : '')); }
+  const gana = (g, ag) => { if (!g.atasco && ag.every((a) => a.est === 'bien') && (!afina || piezas.length < afina)) { ganar(); return true; } return false; };
+  const fallo = (a, m) => { const l = [], al = a.v > 0 !== m.v > 0, d = Math.abs(a.v) - Math.abs(m.v); if (al) l.push('al revés'); if (Math.abs(d) > 1e-6) l.push(d > 0 ? 'demasiado deprisa' : 'demasiado despacio'); return l.join(' y '); };
+  function tras(g, ag, i, bien0) {
+    const bien = ag.filter((a) => a.est === 'bien').length; antes = bien; if (gana(g, ag)) return;
+    if (g.atasco) { Sonido.suena('atasco'); dice('<b>¡Atascado!</b> A una rueda le llegan dos giros distintos. Mira las chispas.'); return; }
+    if (bien > bien0) Sonido.suena('bien'); else Sonido.suena('pon' + Motor.radio(piezas[i].t));
+    const mal = ag.findIndex((a) => a.est === 'mal'), falta = ag.length - bien;
+    if (bien === ag.length) dice(`Todas las agujas van bien, con ${piezas.length} piezas. Quita alguna: se puede con ${P.min}.`);
+    else if (g.v[i + 1] === null) dice('Esa pieza todavía no recibe movimiento.');
+    else if (mal >= 0) dice(`${May(mano(mal))} gira ${fallo(ag[mal], P.manos[mal])}.`);
+    else dice(bien ? `${bien === 1 ? 'Una aguja va bien' : `${bien} agujas van bien`}. ${falta === 1 ? 'Falta una' : `Faltan ${falta}`}.` : 'Gira. Ahora, hacia las agujas.');
+  }
+  function deshacer() { if (!hist.length || fin) return; piezas = hist.pop(); sel = null; paso = 0; sinLuz(); const { ag } = cambia(); antes = ag.filter((a) => a.est === 'bien').length; guardar(); Sonido.suena('quita'); dice('Deshecho.'); }
+  function vaciar() { if (!piezas.length || fin) return; apunta(); piezas = []; sel = null; antes = 0; cambia(); guardar(); Sonido.suena('quita'); dice('Bandeja llena otra vez. Con <b>Deshacer</b> vuelven las piezas.'); }
+
+  /* ---------- pista: de menos a más ---------- */
+  function pista() {
+    if (fin) return; ayudado = true; sel = null; pintar(); const q = Motor.pista(P, piezas); paso = Math.min(3, paso + 1); guardar(); Sonido.suena('toque');
+    if (q.sobran.length) {
+      const s = q.sobran[0], n = q.sobran.length, i = piezas.findIndex((p) => p.x === s.x && p.y === s.y);
+      if (paso === 1) { dice(`Con ${P.min} piezas ya no sale así: ${n === 1 ? 'hay una pieza que no va donde está' : `hay ${n} piezas que no van donde están`}.${q.bien ? ` ${q.bien === 1 ? 'La otra vale' : `Las otras ${q.bien} valen`}.`.replace('Las otras 1 valen', 'La otra vale') : ''}`); return; }
+      if (paso === 2) { dice(`Una de las que no van es ${rueda(s.t)}.`); return; }
+      V.marca = { x: piezas[i].x, y: piezas[i].y }; dice(`Es la marcada: quita ${rueda(s.t)}.`); return;
+    }
+    const t = q.toca; if (!t) return;
+    if (paso === 1) { const ag = Motor.agujas(P, piezas), k = ag.findIndex((a) => a.est !== 'bien'), alReves = P.manos[k].v < 0;
+      dice(piezas.length ? `Vas bien: lo que has puesto vale. ${q.falta === 1 ? 'Falta una pieza' : `Faltan ${q.falta} piezas`}.` : `${May(mano(k))} gira ${alReves ? 'al revés' : 'igual'} que la cuerda: en medio va un número ${alReves ? 'par' : 'impar'} de piezas.`); return; }
+    if (paso === 2) { sinLuz(); botones.forEach((b) => { if (+b.dataset.t === t.t) b.dataset.luz = '1'; }); pintar(); dice(`La siguiente puede ser ${rueda(t.t)}.`); return; }
+    V.marca = { x: t.x, y: t.y }; dice(`Pon ${rueda(t.t)} en el agujero marcado.`);
+  }
+
+  /* ---------- ganar ---------- */
+  function ganar() {
+    const k = piezas.length, de = k - P.min, nota = de === 0 ? 3 : de === 1 ? 2 : 1, est = Math.min(nota, ayudado ? 2 : 3), ant = logros[P.clave] || {}; fin = true; sel = null; antes = 0;
+    logros[P.clave] = { c: Math.min(ant.c || 999, k), e: Math.max(ant.e || 0, est) }; graba('logros', logros); graba('partida', null); pintar(); niveles(); V.fiesta = 1;
+    const g = $('gana'), sig = P.i !== undefined && P.i + 1 < NIVELES.length;
+    g.innerHTML = `<h3>${de ? '¡En marcha!' : '¡Como un reloj!'}</h3><p class="estrellas" role="img" aria-label="${est} de 3 estrellas">${tres(est)}<i>${tres(3 - est)}</i></p><p>${k} piezas${de ? `. Se puede con ${P.min}` : ', las justas'}.${!de && ayudado ? ' Con pistas.' : ''}</p><div class="bot"></div>`;
+    const bot = g.querySelector('.bot'), pon = (id, t, f) => { const b = document.createElement('button'); b.className = 'px'; b.id = id; b.textContent = t; b.onclick = f; bot.append(b); };
+    if (de) pon('bAfina', 'Quitar piezas', () => { fin = false; afina = k; V.fiesta = V.cuco = 0; guardar(); Sonido.para(); cambia(); dice(`El reloj va bien con ${k} piezas. Se puede con ${P.min}: quita y cambia lo que quieras.`); });
+    if (sig) pon('bSig', 'Siguiente', () => { empezar(deNivel(P.i + 1)); arriba(); }); else pon('bSig', 'Otro al azar', alAzar);
+    if (!de) pon('bOtra', 'Repetir', () => empezar(P, true)); pon('bComp', 'Compartir', compartir);
+    Sonido.suena('gana'); Papelillos.salva(de ? .5 : 1.2);
+  }
+  async function compartir() {
+    const k = piezas.length, u = new URL(location.href.split(/[?#]/)[0]); if (P.semilla) u.searchParams.set('c', P.semilla); else if (P.i !== undefined) u.searchParams.set('n', P.i + 1); else u.searchParams.set('dia', '');
+    const t = `El taller del relojero · ${P.nombre}\n${k} piezas ${tres((logros[P.clave] || {}).e || 1)}\n${k === P.min ? '¿Sabrás ponerlo en marcha tú?' : '¿Sabrás hacerlo con menos?'}`, enlace = u.href.replace('dia=', 'dia');
+    try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text: t, url: enlace }); else { await navigator.clipboard.writeText(t + '\n' + enlace); $('bComp').textContent = '¡Copiado!'; } } catch (x) { if (x.name !== 'AbortError') $('bComp').textContent = 'No se ha podido'; }
+  }
+
+  /* ---------- lista de relojes ---------- */
+  function niveles() {
+    const s = $('niveles'); s.innerHTML = '<div class="grupos"></div><div class="extra"><button id="bDia" class="px"></button><button id="bAzar" class="px">Otro al azar</button></div>'; const g = s.firstChild;
+    GRUPOS.forEach(([t, c, k], q) => { const d = document.createElement('section'); d.className = 'grupo'; d.style.setProperty('--c', c); d.style.setProperty('--k', k); d.innerHTML = `<h3>${t}</h3><div></div>`;
+      for (let i = q * 6; i < q * 6 + 6; i++) { const l = logros['r' + (i + 1)], b = document.createElement('button'); b.textContent = i + 1; b.dataset.n = i + 1; b.dataset.e = l ? tres(l.e) : ''; b.className = (P.i === i ? 'act ' : '') + (l ? 'ok' : ''); b.title = NOMBRES[i]; b.setAttribute('aria-label', `Reloj ${i + 1}, ${NOMBRES[i]}${l ? `, ${l.e} de 3 estrellas` : ''}`); b.onclick = () => { empezar(deNivel(i)); arriba(); }; d.lastChild.append(b); }
+      g.append(d); });
+    const h = logros['dia ' + hoy()]; $('bDia').textContent = 'Reloj del día' + (h ? ' ' + tres(h.e) : ''); $('bDia').onclick = () => { empezar(deHoy()); arriba(); }; $('bAzar').onclick = alAzar;
+  }
+  const arriba = () => document.querySelector('header').scrollIntoView({ block: 'start', behavior: CALMA ? 'auto' : 'smooth' });
+  function alAzar() { let s; do s = 1 + Math.floor(Math.random() * TODOS.length); while (P && P.semilla === s); empezar(deSemilla(s)); arriba(); }
+
+  /* ---------- medidas ---------- */
+  let escala = 2;
+  function medir() {
+    const cv = $('reloj'), ap = getComputedStyle(document.querySelector('.arriba')).display === 'grid', w = document.querySelector('main').clientWidth - 16; if (!w || !P) return;
+    let s = ap ? Math.min(innerHeight * (innerWidth < 900 ? .92 : .84) / V.H, w * (innerWidth < 900 ? .5 : .54) / V.W) : Math.min(w / V.W, Math.max(innerHeight * .5, 290) / V.H); if (devicePixelRatio < 2) s = Math.max(1, Math.floor(s * devicePixelRatio * 2) / 2 / devicePixelRatio);
+    escala = s; cv.style.width = V.W * s + 'px'; cv.style.height = V.H * s + 'px';
+  }
+  addEventListener('resize', medir); new ResizeObserver(medir).observe(document.querySelector('main'));
+
+  /* ---------- dedo y ratón ---------- */
+  const punto = (cx, cy) => { const r = $('reloj').getBoundingClientRect(); return { ...V.hueco((cx - r.left) / escala, (cy - r.top) / escala), dentro: cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom }; };
+  const lejos = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  /* qué pieza hay bajo el dedo: antes la del eje más cercano; si no, la rueda de más arriba. -1 = ninguna; -2 = la cuerda */
+  function bajo(h) { let m = -1, d = .62; piezas.forEach((p, i) => { const q = lejos(p, h); if (q < d) { d = q; m = i; } }); if (m >= 0) return m; if (lejos(P.motor, h) < .62) return -2; for (const f of [Motor.fria, Motor.calida]) { const i = piezas.findIndex((p) => f(p.t) && lejos(p, h) < f(p.t)); if (i >= 0) return i; } return lejos(P.motor, h) < Motor.radio(P.motor.t) ? -2 : -1; }
+  const cerca = (h, max) => { let m = null, d = max; for (const s of V.sitios || []) { const q = lejos(s, h); if (q < d) { d = q; m = s; } } return m; };
+  const MOTIVO = { borde: 'Ahí no cabe: se sale de la caja.', tornillo: 'Ahí no cabe: taparía un tornillo.', eje: 'Ahí no cabe: taparía el eje de una aguja o el de la cuerda.', choca: 'Ahí no cabe: choca o roza con otra rueda de su piso.' };
+  function tocar(h) {
+    if (fin) return; const b = bajo(h);
+    if (sel) { const s = cerca(h, .8), p = b >= 0 ? piezas[b] : null; if (s && !(p && lejos(p, h) < lejos(s, h))) { poner(s.x, s.y); return; } if (b >= 0) { if (b === sel.de) quitar(b); else coge(piezas[b].t, b); return; }
+      const q = { x: Math.round(h.x), y: Math.round(h.y), t: sel.t }, m = Motor.pega(P, piezas.filter((_, i) => i !== sel.de), q); Sonido.suena('no'); dice(MOTIVO[m] || 'Toca un agujero encendido.'); return; }
+    if (b >= 0) coge(piezas[b].t, b); else dice(b === -2 ? `La cuerda no se mueve: es una rueda de ${Motor.radio(P.motor.t) * 8} dientes y da ${Motor.VUELTA} vueltas a derechas.` : 'Toca primero una pieza de la bandeja.');
+  }
+  /* arrastre: a = { t, de, x0, y0, id, va, vuela } */
+  let a = null, comido = false;
+  function agarra(v, t, de) { a = { t, de, x0: v.clientX, y0: v.clientY, id: v.pointerId, va: false, alza: v.pointerType === 'mouse' ? 0 : 46 }; try { v.currentTarget.setPointerCapture(v.pointerId); } catch (e) { /* ya no está */ } }
+  function lleva(v) {
+    if (!a || v.pointerId !== a.id) return; if (!a.va) { if (Math.hypot(v.clientX - a.x0, v.clientY - a.y0) < 9) return; if (fin || a.de < 0 && !quedan(a.t)) { a = null; return; } a.va = true; sel = { t: a.t, de: a.de }; pintar(); Sonido.suena('toque'); a.vuela = Escena.icono(a.t, U); a.vuela.className = 'vuela'; a.vuela.style.width = a.vuela.width * escala + 'px'; document.body.append(a.vuela); dice('Suéltala en un agujero encendido.'); }
+    const h = punto(v.clientX, v.clientY - a.alza), s = h.dentro || h.y < P.H + 1.2 && h.y > -1 && h.x > -1 && h.x < P.W + 1 ? cerca(h, 1.15) : null; V.fantasma = s ? { x: s.x, y: s.y, t: a.t } : null; a.s = s; a.vuela.style.visibility = s ? 'hidden' : ''; a.vuela.style.left = v.clientX - a.vuela.width * escala / 2 + 'px'; a.vuela.style.top = v.clientY - a.alza - a.vuela.height * escala / 2 + 'px';
+  }
+  function suelto(v, corta) {
+    if (!a || v.pointerId !== a.id) return false; const q = a; a = null; if (!q.va) return false; q.vuela.remove(); comido = true; setTimeout(() => { comido = false; }, 0); if (corta || fin) { suelta(); return true; }
+    const h = punto(v.clientX, v.clientY - q.alza), lejano = h.x < -.4 || h.y < -.4 || h.x > P.W + .4 || h.y > P.H + .4; if (q.s) poner(q.s.x, q.s.y); else if (q.de >= 0 && lejano) quitar(q.de); else { suelta(); if (!lejano) Sonido.suena('no'); dice(lejano ? 'Devuelta a la bandeja.' : 'Ahí no cabe. Prueba en un agujero encendido.'); } return true;
+  }
+  const bd = $('bandeja'), cv = $('reloj');
+  bd.addEventListener('pointerdown', (v) => { const b = v.target.closest('button'); if (!b || v.button) return; comido = false; a = { t: +b.dataset.t, de: -1, x0: v.clientX, y0: v.clientY, id: v.pointerId, va: false, alza: v.pointerType === 'mouse' ? 0 : 46 }; try { b.setPointerCapture(v.pointerId); } catch (e) { /* nada */ } });
+  bd.addEventListener('pointermove', lleva); bd.addEventListener('pointerup', (v) => suelto(v)); bd.addEventListener('pointercancel', (v) => { suelto(v, true); a = null; });
+  bd.addEventListener('click', (v) => { const b = v.target.closest('button'); if (!b || comido) return; const t = +b.dataset.t; if (sel && sel.de < 0 && sel.t === t) { suelta(); dice('Pieza devuelta. Elige otra.'); } else coge(t, -1); });
+  let abajo = null;
+  cv.addEventListener('pointerdown', (v) => { if (v.button) return; abajo = { id: v.pointerId, x: v.clientX, y: v.clientY }; cursor = V.foco = null; const h = punto(v.clientX, v.clientY), b = fin ? -1 : bajo(h); if (b >= 0 && !(sel && sel.de !== b && cerca(h, .5))) agarra(v, piezas[b].t, b); });
+  cv.addEventListener('pointermove', (v) => { if (a) { lleva(v); return; } if (v.pointerType === 'mouse' && sel && !fin) { const s = cerca(punto(v.clientX, v.clientY), .7); V.fantasma = s ? { x: s.x, y: s.y, t: sel.t } : null; } });
+  cv.addEventListener('pointerup', (v) => { if (suelto(v)) { abajo = null; return; } if (abajo && abajo.id === v.pointerId && Math.hypot(v.clientX - abajo.x, v.clientY - abajo.y) < 14) tocar(punto(v.clientX, v.clientY)); abajo = null; });
+  cv.addEventListener('pointercancel', (v) => { suelto(v, true); a = abajo = null; }); cv.addEventListener('pointerleave', () => { if (!a) V.fantasma = null; });
+  /* si el dedo empieza sobre una pieza, arrastra la pieza y no la página */
+  cv.addEventListener('touchstart', (v) => { if (!fin && v.touches.length === 1 && bajo(punto(v.touches[0].clientX, v.touches[0].clientY)) >= 0) v.preventDefault(); }, { passive: false });
+  cv.addEventListener('contextmenu', (v) => v.preventDefault()); bd.addEventListener('contextmenu', (v) => v.preventDefault());
+
+  /* ---------- teclado ---------- */
+  addEventListener('keydown', (v) => {
+    if (!P || v.altKey) return; const z = v.key; if ((v.ctrlKey || v.metaKey) && z.toLowerCase() === 'z') { v.preventDefault(); deshacer(); return; } if (v.ctrlKey || v.metaKey) return; if (z === 'Escape') { suelta(); return; }
+    if (document.activeElement !== cv || fin) return; const f = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[z];
+    if (f) { v.preventDefault(); cursor = cursor ? { x: Math.max(1, Math.min(P.W - 1, cursor.x + f[0])), y: Math.max(1, Math.min(P.H - 1, cursor.y + f[1])) } : { ...P.motor }; V.foco = cursor; }
+    else if (cursor && (z === 'Enter' || z === ' ')) { v.preventDefault(); const s = sel && V.sitios.find((q) => q.x === cursor.x && q.y === cursor.y); if (s) poner(s.x, s.y); else tocar(cursor); }
+    else if (cursor && (z === 'Delete' || z === 'Backspace')) { v.preventDefault(); const i = piezas.findIndex((p) => p.x === cursor.x && p.y === cursor.y); if (i >= 0) quitar(i); }
+  });
+
+  /* ---------- «Cómo se juega»: el ejemplo pieza a pieza ---------- */
+  const EJ = { W: 9, H: 7, motor: { x: 2, y: 2, t: 4 }, manos: [{ x: 7, y: 2, v: 6 }, { x: 5, y: 5, v: 3 }], torn: [[8, 5]] }, PASOS = [{ x: 4, y: 2, t: 4 }, { x: 7, y: 2, t: 8 }, { x: 2, y: 5, t: 9 }, { x: 5, y: 5, t: 2 }];
+  const CUENTO = ['La cuerda da 12 vueltas a derechas. La aguja rosa pide 6 a derechas y la verde, 3 a derechas.', '<b>Una rueda de 8 junto a la cuerda, que también es de 8.</b> Misma velocidad, pero gira al revés.', '<b>Una de 16 en la aguja rosa.</b> Tiene el doble de dientes: da la mitad de vueltas. Y vuelve a cambiar de lado. ¡Rosa lista!', '<b>Una pieza doble.</b> La naranja de 16 engrana con la cuerda y baja a 6 vueltas. La celeste va en su mismo eje y lleva ese giro al piso de arriba.', '<b>Una azul de 16 en la aguja verde.</b> Engrana con la celeste de 8: otra vez la mitad, 3 vueltas. ¡Reloj en marcha, con 4 piezas!'];
+  let VE = null, nEj = 0, mEj = [];
+  function pintarEjemplo() { if (!$('como').open) return; if (!VE) { VE = Escena.vista($('ejemplo'), false); VE.nivel(EJ); VE.numeros = true; mEj = tarjetas($('metasEj'), EJ.manos, (k) => 'La aguja ' + Escena.MANO[k][2]); } const l = PASOS.slice(0, nEj), g = VE.pon(l); alDia(mEj, Motor.agujas(EJ, l, g), g.atasco); $('cuento').innerHTML = CUENTO[nEj]; $('bPaso').disabled = nEj === PASOS.length; $('bOtraVez').disabled = !nEj; }
+  const verComo = () => { $('como').open = true; pintarEjemplo(); $('como').scrollIntoView({ block: 'start', behavior: CALMA ? 'auto' : 'smooth' }); };
+
+  /* ---------- movimiento ---------- */
+  let ya = 0, reloj = 0; const ve = new Map(); if (window.IntersectionObserver) { const o = new IntersectionObserver((l) => l.forEach((e) => ve.set(e.target, e.isIntersecting))); [cv, $('ejemplo')].forEach((e) => o.observe(e)); }
+  function cuadro(t) {
+    requestAnimationFrame(cuadro); if (t - ya < (CALMA ? 90 : 15)) return; const dt = Math.min(.1, (t - ya) / 1000); ya = t; if (!P) return; const an = CALMA ? 0 : dt; reloj += an;
+    if (ve.get(cv) !== false) { if (V.fiesta) { V.fiesta += dt; const f = V.fiesta - 1; V.cuco = f < 1.5 ? Math.min(1, f * 6) * (.82 + .18 * Math.cos(f * 17)) : 1; } V.anda(an); V.pinta(); metas.forEach(({ cv: c, k, m }) => Escena.esfera(c, k, m.v / 60 * Math.PI * 2 * reloj)); }
+    if (VE && $('como').open && ve.get($('ejemplo')) !== false) { VE.anda(an); VE.pinta(); mEj.forEach(({ cv: c, k, m }) => Escena.esfera(c, k, m.v / 60 * Math.PI * 2 * reloj)); }
+  }
+
+  /* ---------- botones ---------- */
+  rot($('bDes'), 'des', 'Deshacer'); rot($('bVac'), 'vac', 'Vaciar'); rot($('bNum'), 'num', 'Vueltas'); rot($('bPista'), 'pista', 'Pista'); rot($('bAyuda'), 'ayuda', 'Cómo se juega'); document.querySelectorAll('[data-ico]').forEach((i) => rot(i, i.dataset.ico));
+  const util = () => { rot($('bSon'), mudo ? 'mudo' : 'son'); $('bSon').setAttribute('aria-label', mudo ? 'Sonido apagado' : 'Sonido encendido'); $('bSon').title = mudo ? 'Sonido: apagado' : 'Sonido: encendido'; $('bSon').style.setProperty('--f', mudo ? '#ffb3b3' : '#c8f7cf'); };
+  $('bDes').onclick = deshacer; $('bVac').onclick = vaciar; $('bPista').onclick = pista; $('bNum').onclick = () => { numeros = !numeros; graba('numeros', numeros); V.numeros = numeros; Sonido.suena('toque'); pintar(); };
+  $('bSon').onclick = () => { mudo = !mudo; graba('mudo', mudo); Sonido.silencia(mudo); util(); if (!mudo) Sonido.suena('bien'); }; $('bAyuda').onclick = verComo; $('msg').addEventListener('click', (v) => { if (v.target.closest('[data-como]')) verComo(); });
+  $('bPaso').onclick = () => { nEj++; const { t } = PASOS[nEj - 1]; Sonido.suena(nEj === 2 || nEj === 4 ? 'bien' : 'pon' + Motor.radio(t)); pintarEjemplo(); }; $('bOtraVez').onclick = () => { nEj = 0; Sonido.suena('quita'); pintarEjemplo(); };
+  $('como').addEventListener('toggle', pintarEjemplo); $('como').open = !Object.keys(logros).length; $('bJugar').onclick = arriba;
+  document.addEventListener('visibilitychange', () => { if (document.hidden) Sonido.para(); });
+  const ARCO = ['#ff4d5e', '#ff8f1f', '#ffd21a', '#35c759', '#2fd3ea', '#4a7dff', '#b066f8']; let nl = 0; $('titulo').innerHTML = 'EL TALLER DEL RELOJERO'.split(' ').map((p) => '<span aria-hidden="true">' + [...p].map((l) => `<b style="color:${ARCO[nl++ % 7]}">${l}</b>`).join('') + '</span>').join('');
+
+  window.__taller = { get P() { return P; }, get piezas() { return piezas; }, get sel() { return sel; }, get fin() { return fin; }, get hist() { return hist; }, get escala() { return escala; }, V, EJ, PASOS, empezar, deNivel, deSemilla, deHoy };
+  Sonido.silencia(mudo); util();
+  const q = new URLSearchParams(location.search), g = lee('partida', null), n = +q.get('n'), c = +q.get('c'); let p = null;
+  if (n >= 1 && n <= NIVELES.length) p = deNivel(n - 1); else if (Number.isInteger(c) && c > 0 && c <= TODOS.length) p = deSemilla(c); else if (q.has('dia')) p = deHoy();
+  else if (g && g.nivel !== undefined && NIVELES[g.nivel]) p = deNivel(g.nivel); else if (g && g.semilla && g.semilla <= TODOS.length) p = deSemilla(g.semilla); else if (g && g.clave === 'dia ' + hoy()) p = deHoy();
+  if (!p) { const i = NIVELES.findIndex((_, j) => !logros['r' + (j + 1)]); p = deNivel(i < 0 ? 0 : i); }
+  empezar(p); pintarEjemplo(); requestAnimationFrame(cuadro);
+})();
+</script>
+</body>
+</html>
